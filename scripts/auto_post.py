@@ -101,41 +101,36 @@ def slugify(texto):
 def main():
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("GEMINI_API_KEY não configurada.")
+        raise RuntimeError("GEMINI_API_KEY nao configurada.")
 
-    historico = carregar_historico()
-    noticia = buscar_noticia_nova(historico)
-    if not noticia:
-        print("Nenhuma notícia nova encontrada nos feeds.")
-        return
+    for _ in range(3):
+        historico = carregar_historico()
+        noticia = buscar_noticia_nova(historico)
+        if not noticia:
+            print("Sem mais noticias novas.")
+            break
 
-    print(f"Gerando artigo para: {noticia['titulo']}")
-    artigo = gerar_artigo_gemini(noticia, api_key)
+        print("Gerando artigo para:", noticia["titulo"])
+        artigo = gerar_artigo_gemini(noticia, api_key)
 
-    titulo_final = " ".join(str(artigo.get("titulo", noticia["titulo"])).split()).replace(chr(34), "").strip() # artigo.get("titulo", noticia["titulo"]).replace('"', "'").strip()
-    desc_final = " ".join(str(artigo.get("descricao", noticia.get("resumo", ""))[:150]).split()).replace(chr(34), "").strip() # artigo.get("descricao", noticia["resumo"][:150]).replace('"', "'").strip()
-    conteudo_md = artigo.get("conteudo", "").strip()
-    data_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        titulo_final = " ".join(str(artigo.get("titulo", noticia["titulo"])).split()).replace(chr(34), "").strip()
+        desc_final = " ".join(str(artigo.get("descricao", noticia.get("resumo", ""))[:150]).split()).replace(chr(34), "").strip()
+        conteudo_md = str(artigo.get("conteudo", "")).strip()
+        data_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        img_url = escolher_imagem(titulo_final) if "escolher_imagem" in globals() else ""
 
-    os.makedirs(BLOG_DIR, exist_ok=True)
-    nome_arquivo = f"{datetime.now().strftime('%Y-%m-%d')}-{slugify(titulo_final)}.md"
-    caminho_arquivo = os.path.join(BLOG_DIR, nome_arquivo)
+        os.makedirs(BLOG_DIR, exist_ok=True)
+        nome_arquivo = f"{datetime.now().strftime('%Y-%m-%d')}-{slugify(titulo_final)}.md"
+        caminho_arquivo = os.path.join(BLOG_DIR, nome_arquivo)
 
-    frontmatter = (
-        "---\n"
-        f'title: "{titulo_final}"\n'
-        f'description: "{desc_final}"\n'
-        f'pubDate: "{data_iso}"\n'
-        "heroImage: "{escolher_imagem(titulo_final)}"\n"
-        "---\n\n"
-    )
+        frontmatter = f"---\ntitle: \"{titulo_final}\"\ndescription: \"{desc_final}\"\npubDate: \"{data_iso}\"\nheroImage: \"{img_url}\"\n---\n\n"
+        with open(caminho_arquivo, "w", encoding="utf-8") as f:
+            f.write(frontmatter + conteudo_md + "\n")
 
-    with open(caminho_arquivo, "w", encoding="utf-8") as f:
-        f.write(frontmatter + conteudo_md + "\n")
-
-    historico.append(noticia["link"])
-    salvar_historico(historico)
-    print(f"Artigo salvo com sucesso: {caminho_arquivo}")
+        historico.append(noticia["link"])
+        salvar_historico(historico)
+        print("Artigo salvo:", caminho_arquivo)
+        time.sleep(3)
 
 if __name__ == "__main__":
     main()
