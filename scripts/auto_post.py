@@ -40,22 +40,8 @@ def buscar_noticia_nova(historico):
             print(f"Erro ao ler feed {url}: {e}")
     return None
 
-def listar_modelos_disponiveis(api_key):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
-    resp = requests.get(url, timeout=30)
-    resp.raise_for_status()
-    modelos = []
-    for m in resp.json().get("models", []):
-        nome = m.get("name", "").replace("models/", "")
-        metodos = m.get("supportedGenerationMethods", [])
-        if "generateContent" in metodos and ("gemini" in nome or "gemma" in nome):
-            modelos.append(nome)
-    modelos.sort(key=lambda x: (0 if "flash" in x else 1, x))
-    return modelos
-
 def gerar_artigo_gemini(noticia, api_key):
-    modelos = listar_modelos_disponiveis(api_key)
-    print("Modelos disponiveis na chave:", modelos[:5])
+    modelos = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemma-3-27b-it"]
     prompt = (
         "Voce e um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
         "Reescreva a noticia abaixo como um artigo original, informativo e otimizado para SEO em portugues do Brasil.\n"
@@ -65,15 +51,15 @@ def gerar_artigo_gemini(noticia, api_key):
         f"Titulo original: { noticia['titulo'] }\n"
         f"Resumo: { noticia['Resumo'] if 'Resumo' in noticia else noticia['resumo'] }"
     )
-    payload = {
-        "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 2048}
-    }
     ultimo_erro = None
-    for modelo in modelos[:6]:
+    for modelo in modelos:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+        gen_cfg = {"temperature": 0.7, "maxOutputTokens": 2048}
+        if "2.5" in modelo:
+            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
+        payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen_cfg}
         try:
-            resp = requests.post(url, json=payload, timeout=45)
+            resp = requests.post(url, json=payload, timeout=60)
         except Exception as e:
             ultimo_erro = f"{modelo}: {e}"
             continue
