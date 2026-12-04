@@ -80,7 +80,7 @@ def gerar_artigo_gemini(noticia, api_key):
         if resp.status_code == 200:
             data = resp.json()
             texto = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            texto = re.sub(r^~```json\s*|\s*```$", "", texto).strip()
+            texto = texto.replace(chr(96)*3 + "json", "").replace(chr(96)*3, "").strip()
             return json.loads(texto)
         ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text[:200]}"
     raise RuntimeError(f"Nenhum modelo respondeu: {ultimo_erro }")
