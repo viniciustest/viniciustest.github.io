@@ -85,6 +85,8 @@ def gerar_artigo_gemini(noticia, api_key):
         "conteudo": conteudo_fallback
     }
 
+IMAGENS_FINANCAS = ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80']
+def escolher_imagem(t): return IMAGENS_FINANCAS[abs(hash(t)) % len(IMAGENS_FINANCAS)]
 def slugify(texto):
     texto = texto.lower()
     texto = re.sub(r"[áàâãä]", "a", texto)
@@ -124,7 +126,7 @@ def main():
         f'title: "{titulo_final}"\n'
         f'description: "{desc_final}"\n'
         f'pubDate: "{data_iso}"\n'
-        "heroImage: '../../assets/blog-placeholder-1.jpg'\n"
+        "heroImage: "{escolher_imagem(titulo_final)}"\n"
         "---\n\n"
     )
 
