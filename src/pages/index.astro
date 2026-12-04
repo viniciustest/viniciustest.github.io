@@ -4,89 +4,39 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
-
-const posts = (await getCollection('blog')).sort(
-	(l, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-);
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const destaque = posts[0];
 const demais = posts.slice(1);
 ---
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-	<head>
-		<BaseHead title="Radar Financeiro — Economia, Investimentos e Mercado em Tempo Real" description="Notícias e análises práticas sobre economia, bolsa, dólar, juros e oportunidades para o seu dinheiro." />
-		<style>
-			body { background: #f8fafc; color: #0f172a; }
-			main { width: 1120px; max-width: calc(100% - 2em); margin: auto; padding: 1.5em 1em 3em; }
-			.topbar { display: flex; justify-content: space-between; align-items: center; background: #0f172a; color: #e2e8f0; padding: 0.6rem 1.2rem; border-radius: 8px; font-size: 0.85rem; margin-bottom: 1.5rem; }
-			.badge-live { background: #dc2626; color: #fff; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; letter-spacing: 0.05em; }
-			.featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 1.8rem; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 10px 30px rgba(15,23,42,0.08); border: 1px solid #e2e8f0; margin-bottom: 2.5rem; text-decoration: none; color: inherit; transition: transform 0.2s; }
-			.featured:hover { transform: translateY(-3px); }
-			.featured img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; display: block; }
-			.featured-body { padding: 2rem; display: flex; flex-direction: column; justify-content: center; }
-			.tag { display: inline-block; background: #dbeafe; color: #1d4ed8; font-weight: 700; font-size: 0.75rem; padding: 0.25rem 0.7rem; border-radius: 999px; text-transform: uppercase; margin-bottom: 0.8rem; width: fit-content; }
-			.featured h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.9rem 0; color: #0f172a; }
-			.featured p { color: #475569; font-size: 1rem; line-height: 1.55; margin: 0 0 1.2rem 0; }
-			.meta { font-size: 0.85rem; color: #64748b; font-weight: 600; }
-			.section-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin: 0 0 1.2rem 0; border-left: 4px solid #2563eb; padding-left: 0.75rem; }
-			.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1.6rem; list-style: none; padding: 0; margin: 0; }
-			.card { background: #fff; border-radius: 14px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(15,23,42,0.04); transition: transform 0.2s, box-shadow 0.2s; }
-			.card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(15,23,42,0.1); }
-			.card a { text-decoration: none; color: inherit; display: flex; flex-direction: column; height: 100%; }
-			.card img { width: 100%; height: 190px; object-fit: cover; display: block; }
-			.card-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
-			.card h2 { font-size: 1.15rem; line-height: 1.35; color: #0f172a; margin: 0.4rem 0 0.6rem 0; }
-			.card p { font-size: 0.92rem; color: #475569; line-height: 1.5; margin: 0 0 1rem 0; flex: 1; }
-			.card-body {}
-			@media (max-width: 768px) {
-				.featured { grid-template-columns: 1fr; }
-				.featured img { min-height: 220px; }
-				.featured h1 { font-size: 1.4rem; }
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<div class="topbar">
-				<span><span class="badge-live">AO VIVO</span> &nbsp;Radar Financeiro — Atualizações de Mercado & Economia</span>
-				<span>Atualizado automaticamente</span>
-			</div>
-
-			{destaque && (
-				<a class="featured" href={`/blog/${destaque.id}/`}>
-					{typeof destaque.data.heroImage === 'string' && (
-						<img src={destaque.data.heroImage} alt={destaque.data.title} />
-					)}
-					<div class="featured-body">
-						<span class="tag">Destaque do Dia</span>
-						<h1>{destaque.data.title}</h1>
-						<p>{destaque.data.description}</p>
-						<span class="meta"><FormattedDate date={destaque.data.pubDate} /> • Leitura rápida</span>
-					</div>
-				</a>
-			)}
-
-			<h2 class="section-title">Últimas Análises e Notícias</h2>
-			<ul class="grid">
-				{demais.map((POST) => (
-					<li class="card">
-						<a href={`/blog/${POST.id}/`}>
-							{typeof POST.data.heroImage === 'string' && (
-								<img src={POST.data.heroImage} alt={POST.data.title} loading="lazy" />
-							)}
-							<div class="card-body">
-								<span class="tag">Mercado & Finanças</span>
-								<h2>{POST.data.title}</h2>
-								<p>{POST.data.description}</p>
-								<span class="meta"><FormattedDate date={POST.data.pubDate} /></span>
-							</div>
-						</a>
-					</li>
-				))}
-			</ul>
-		</main>
-		<Footer />
-	</body>
+<head>
+<BaseHead title="Radar Financeiro — Economia e Mercado" description="Notícias e análises práticas sobre economia e finanças." />
+<style>
+body{background:#f8fafc;color:#0f172a}
+main{width:1120px;max-width:calc(100% - 2em);margin:auto;padding:1.5em 1em 3em}
+.topbar{display:flex;justify-content:space-between;background:#0f172a;color:#e2e8f0;padding:.6rem 1.2rem;border-radius:8px;font-size:.85rem;margin-bottom:1.5rem}
+.badge-live{background:#dc2626;color:#fff;font-weight:700;padding:.2rem .6rem;border-radius:4px;font-size:.75rem}
+.featured{display:grid;grid-template-columns:1.2fr 1fr;gap:1.5rem;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.08);border:1px solid #e2e8f0;margin-bottom:2.5rem;text-decoration:none;color:inherit}
+.featured img{width:100%;height:100%;min-height:280px;object-fit:cover;display:block}
+.featured-body{padding:1.8rem;display:flex;flex-direction:column;justify-content:center}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;font-weight:700;font-size:.75rem;padding:.25rem .7rem;border-radius:999px;text-transform:uppercase;margin-bottom:.8rem;width:fit-content}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;list-style:none;padding:0;margin:0}
+.card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e2e8f0}
+.card a{text-decoration:none;color:inherit;display:flex;flex-direction:column;height:100%}
+.card img{width:100%;height:190px;object-fit:cover;display:block}
+.card-body{padding:1.3rem}
+@media(max-width:768px){.featured{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<Header />
+<main>
+<div class="topbar"><span><span class="badge-live">AO VIVO</span> Radar Financeiro</span><span>Atualizado automaticamente</span></div>
+{destaque && (<a class="featured" href={`/blog/${destaque.id}/`}>{typeof destaque.data.heroImage === 'string' && <img src={destaque.data.heroImage} alt={destaque.data.title} />}<div class="featured-body"><span class="tag">Destaque</span><h1>{destaque.data.title}</h1><p>{destaque.data.description}</p><small><FormattedDate date={destaque.data.pubDate} /></small></div></a>)}
+<h2>Últimas Notícias</h2>
+<ul class="grid">{demais.map((post) => (<li class="card"><a href={`/blog/${post.id}/`}>{typeof post.data.heroImage === 'string' && <img src={post.data.heroImage} alt={post.data.title} loading="lazy" />}<div class="card-body"><span class="tag">Finanças</span><h3>{post.data.title}</h3><p>{post.data.description}</p><small><FormattedDate date={post.data.pubDate} /></small></div></a></li>))}</ul>
+</main>
+<Footer />
+</body>
 </html>
