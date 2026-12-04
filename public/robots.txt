@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pages.dev
+Sitemap: https://radarfinanceiro-54j.pages.dev/sitemap.xml
