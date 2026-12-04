@@ -6,11 +6,7 @@ from datetime import datetime, timezone
 import feedparser
 import requests
 
-FEEDS = [
-    "https://infomoney.com.br",
-    "https://globo.com",
-    "https://cointelegraph.com"
-]
+FEEDS = ["https://www.infomoney.com.br/feed/", "https://g1.globo.com/rss/g1/economia/", "https://br.cointelegraph.com/rss"]
 
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
