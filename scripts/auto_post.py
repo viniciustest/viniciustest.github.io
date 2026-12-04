@@ -41,12 +41,12 @@ def buscar_noticia_nova(historico):
     return None
 
 def gerar_artigo_gemini(noticia, api_key):
-    modelos = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemma-3-27b-it"]
+    modelos = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-3-flash-preview"]
     prompt = (
         "Voce e um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
         "Reescreva a noticia abaixo como um artigo original, informativo e otimizado para SEO em portugues do Brasil.\n"
         "Regras obrigatorias:\n"
-        "1. Retorne APeNAS um JSON valido (sem blocos ``json( com as chaves: 'titulo', 'descricao' (maximo 155 caracteres) e 'conteudo' (texto em Markdown com subtitulos H2 e H3, paragrafos curtos e linguagem clara).\n"
+        "1. Retorne APENAS um JSON valido (sem blocos ```json( com as chaves: 'titulo', 'descricao' (maximo 155 caracteres) e 'conteudo' (texto em Markdown com subtitulos H2 e H3, paragrafos curtos e linguagem clara).\n"
         "2. Nao invente dados falsos; explique o impacto pratico para o bolso do leitor.\n\n"
         f"Titulo original: { noticia['titulo'] }\n"
         f"Resumo: { noticia['Resumo'] if 'Resumo' in noticia else noticia['resumo'] }"
@@ -58,17 +58,22 @@ def gerar_artigo_gemini(noticia, api_key):
         if "2.5" in modelo:
             gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
         payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen_cfg}
-        try:
-            resp = requests.post(url, json=payload, timeout=60)
-        except Exception as e:
-            ultimo_erro = f"{modelo}: {e}"
-            continue
-        if resp.status_code == 200:
-            data = resp.json()
-            texto = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            texto = texto.replace(chr(96)*3 + "json", "").replace(chr(96)*3, "").strip()
-            return json.loads(texto)
-        ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text[:200]}"
+        for tentativa in range(2):
+            try:
+                resp = requests.post(url, json=payload, timeout=60)
+            except Exception as e:
+                ultimo_erro = f"{modelo}: {e}"
+                break
+            if resp.status_code == 200:
+                data = resp.json()
+                texto = data["candidates"][0]["content"]["parts"][0]["text"].strip() if "content" in data["candidates"][0]["content"] else data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                texto = texto.replace(chr(96)*3 + "json", "").replace(chr(96)*3, "").strip()
+                return json.loads(texto)
+            ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text[:200]}"
+            if resp.status_code == 429:
+                time.sleep(12)
+            else:
+                break
     raise RuntimeError(f"Nenhum modelo respondeu: {ultimo_erro }")
 
 def slugify(texto):
