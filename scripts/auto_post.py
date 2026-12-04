@@ -41,7 +41,7 @@ def buscar_noticia_nova(historico):
     return None
 
 def listar_modelos_disponiveis(api_key):
-    url = f"https://googleapis.com{api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models?key={api_key}"
     resp = requests.get(url, timeout=30)
     resp.raise_for_status()
     modelos = []
@@ -55,15 +55,15 @@ def listar_modelos_disponiveis(api_key):
 
 def gerar_artigo_gemini(noticia, api_key):
     modelos = listar_modelos_disponiveis(api_key)
-    print("Modelos disponíveis na chave:", modelos[:5])
+    print("Modelos disponiveis na chave:", modelos[:5])
     prompt = (
-        "Você é um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
-        "Reescreva a notícia abaixo como um artigo original, informativo, aprofundado e otimizado para SEO em português do Brasil.\n"
-        "Regras obrigatórias:\n"
-        "1. Retorne APENAS um JSON válido (sem blocos ```json) com as chaves: 'titulo', 'descricao' (máximo 155 caracteres) e 'conteudo' (texto completo em Markdown com subtítulos H2 e H3, parágrafos curtos e linguagem clara, sem repetir o título principal no início).\n"
-        "2. Não invente dados falsos; explique o contexto e o impacto prático para o bolso do leitor.\n\n"
-        f"Título original: {noticia['titulo']}\n"
-        f"Resumo: {noticia['resumo']}"
+        "Voce e um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
+        "Reescreva a noticia abaixo como um artigo original, informativo e otimizado para SEO em portugues do Brasil.\n"
+        "Regras obrigatorias:\n"
+        "1. Retorne APeNAS um JSON valido (sem blocos ``json( com as chaves: 'titulo', 'descricao' (maximo 155 caracteres) e 'conteudo' (texto em Markdown com subtitulos H2 e H3, paragrafos curtos e linguagem clara).\n"
+        "2. Nao invente dados falsos; explique o impacto pratico para o bolso do leitor.\n\n"
+        f"Titulo original: { noticia['titulo'] }\n"
+        f"Resumo: { noticia['Resumo'] if 'Resumo' in noticia else noticia['resumo'] }"
     )
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
@@ -71,7 +71,7 @@ def gerar_artigo_gemini(noticia, api_key):
     }
     ultimo_erro = None
     for modelo in modelos[:6]:
-        url = f"https://googleapis.com{modelo}:generateContent?key={api_key}"
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
         try:
             resp = requests.post(url, json=payload, timeout=45)
         except Exception as e:
@@ -80,10 +80,10 @@ def gerar_artigo_gemini(noticia, api_key):
         if resp.status_code == 200:
             data = resp.json()
             texto = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-            texto = re.sub(r"^```json\s*|\s*```$", "", texto).strip()
+            texto = re.sub(r^~```json\s*|\s*```$", "", texto).strip()
             return json.loads(texto)
         ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text[:200]}"
-    raise RuntimeError(f"Nenhum modelo respondeu: {ultimo_erro}")
+    raise RuntimeError(f"Nenhum modelo respondeu: {ultimo_erro }")
 
 def slugify(texto):
     texto = texto.lower()
