@@ -6,13 +6,13 @@ import { getCollection } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 
 const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+	(l, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 const destaque = posts[0];
 const demais = posts.slice(1);
 ---
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 	<head>
 		<BaseHead title="Radar Financeiro — Economia, Investimentos e Mercado em Tempo Real" description="Notícias e análises práticas sobre economia, bolsa, dólar, juros e oportunidades para o seu dinheiro." />
@@ -38,6 +38,7 @@ const demais = posts.slice(1);
 			.card-body { padding: 1.3rem; flex: 1; display: flex; flex-direction: column; }
 			.card h2 { font-size: 1.15rem; line-height: 1.35; color: #0f172a; margin: 0.4rem 0 0.6rem 0; }
 			.card p { font-size: 0.92rem; color: #475569; line-height: 1.5; margin: 0 0 1rem 0; flex: 1; }
+			.card-body {}
 			@media (max-width: 768px) {
 				.featured { grid-template-columns: 1fr; }
 				.featured img { min-height: 220px; }
@@ -69,17 +70,17 @@ const demais = posts.slice(1);
 
 			<h2 class="section-title">Últimas Análises e Notícias</h2>
 			<ul class="grid">
-				{demais.map((post) => (
+				{demais.map((POST) => (
 					<li class="card">
-						<a href={`/blog/${post.id}/`}>
-							{typeof post.data.heroImage === 'string' && (
-								<img src={post.data.heroImage} alt={post.data.title} loading="lazy" />
+						<a href={`/blog/${POST.id}/`}>
+							{typeof POST.data.heroImage === 'string' && (
+								<img src={POST.data.heroImage} alt={POST.data.title} loading="lazy" />
 							)}
 							<div class="card-body">
 								<span class="tag">Mercado & Finanças</span>
-								<h2>{post.data.title}</h2>
-								<p>{post.data.description}</p>
-								<span class="meta"><FormattedDate date={post.data.pubDate} /></span>
+								<h2>{POST.data.title}</h2>
+								<p>{POST.data.description}</p>
+								<span class="meta"><FormattedDate date={POST.data.pubDate} /></span>
 							</div>
 						</a>
 					</li>
