@@ -40,35 +40,50 @@ def buscar_noticia_nova(historico):
             print(f"Erro ao ler feed {url}: {e}")
     return None
 
+def listar_modelos_disponiveis(api_key):
+    url = f"https://googleapis.com{api_key}"
+    resp = requests.get(url, timeout=30)
+    resp.raise_for_status()
+    modelos = []
+    for m in resp.json().get("models", []):
+        nome = m.get("name", "").replace("models/", "")
+        metodos = m.get("supportedGenerationMethods", [])
+        if "generateContent" in metodos and ("gemini" in nome or "gemma" in nome):
+            modelos.append(nome)
+    modelos.sort(key=lambda x: (0 if "flash" in x else 1, x))
+    return modelos
+
 def gerar_artigo_gemini(noticia, api_key):
-    modelos = ["gemini-2.0-flash", "gemini-flash-latest", "gemini-2.5-flash-preview-05-20", "gemini-1.5-flash"]
+    modelos = listar_modelos_disponiveis(api_key)
+    print("Modelos disponíveis na chave:", modelos[:5])
     prompt = (
         "Você é um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
         "Reescreva a notícia abaixo como um artigo original, informativo, aprofundado e otimizado para SEO em português do Brasil.\n"
         "Regras obrigatórias:\n"
-        "1. Retorne APENAS um JSON válido com as chaves: 'titulo', 'descricao' (máximo 155 caracteres) e 'conteudo' (texto completo em Markdown com subtítulos H2 e H3, parágrafos curtos e linguagem clara, sem repetir o título principal no início).\n"
+        "1. Retorne APENAS um JSON válido (sem blocos ```json) com as chaves: 'titulo', 'descricao' (máximo 155 caracteres) e 'conteudo' (texto completo em Markdown com subtítulos H2 e H3, parágrafos curtos e linguagem clara, sem repetir o título principal no início).\n"
         "2. Não invente dados falsos; explique o contexto e o impacto prático para o bolso do leitor.\n\n"
         f"Título original: {noticia['titulo']}\n"
         f"Resumo: {noticia['resumo']}"
     )
     payload = {
         "contents": [{"parts": [{"text": prompt}]}],
-        "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
+        "generationConfig": {"temperature": 0.7, "maxOutputTokens": 2048}
     }
     ultimo_erro = None
-    for modelo in modelos:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+    for modelo in modelos[:6]:
+        url = f"https://googleapis.com{modelo}:generateContent?key={api_key}"
         try:
-            resp = requests.post(url, json=payload, timeout=180)
+            resp = requests.post(url, json=payload, timeout=45)
         except Exception as e:
             ultimo_erro = f"{modelo}: {e}"
             continue
         if resp.status_code == 200:
             data = resp.json()
-            texto = data["candidates"][0]["content"]["parts"][0]["text"]
+            texto = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+            texto = re.sub(r"^```json\s*|\s*```$", "", texto).strip()
             return json.loads(texto)
-        ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text}"
-    raise RuntimeError(f"Nenhum modelo Gemini respondeu: {ultimo_erro}")
+        ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text[:200]}"
+    raise RuntimeError(f"Nenhum modelo respondeu: {ultimo_erro}")
 
 def slugify(texto):
     texto = texto.lower()
