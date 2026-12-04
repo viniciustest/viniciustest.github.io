@@ -110,8 +110,8 @@ def main():
     print(f"Gerando artigo para: {noticia['titulo']}")
     artigo = gerar_artigo_gemini(noticia, api_key)
 
-    titulo_final = artigo.get("titulo", noticia["titulo"]).replace('"', "'").strip()
-    desc_final = artigo.get("descricao", noticia["resumo"][:150]).replace('"', "'").strip()
+    titulo_final = " ".join(str(artigo.get("titulo", noticia["titulo"])).split()).replace(chr(34), "").strip() # artigo.get("titulo", noticia["titulo"]).replace('"', "'").strip()
+    desc_final = " ".join(str(artigo.get("descricao", noticia.get("resumo", ""))[:150]).split()).replace(chr(34), "").strip() # artigo.get("descricao", noticia["resumo"][:150]).replace('"', "'").strip()
     conteudo_md = artigo.get("conteudo", "").strip()
     data_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 

@@ -1,0 +1,55 @@
+
+# 2026-12-04 09:00:14.805256
++y
+
+# 2026-12-04 09:00:39.967531
++d
+
+# 2026-12-04 09:01:48.247633
++/drop
++
+
+# 2026-12-04 09:02:22.320837
++/exit
+
+# 2026-12-04 09:06:34.700720
++gnore os arquivos read-only carregados na sessão, eles são de outro projeto. Configure este projeto Astro para ser um portal automático de notícias de finanças, economia e criptomoedas pronto para hospedagem no GitHub Pages (raiz do domínio github.io) e monetização com Monetag. Execute estas 4 tarefas:
++1. Configuração do Astro e Monetag:
++- Atualize o astro.config.mjs configurando site: 'https://github.io' e sem nenhuma base.
++- No componente principal de <head> (ex: src/components/BaseHead.astro), adicione comentários claramente marcados: <!-- MONETAG_VERIFICATION_META --> e <!-- MONETAG_MULTITAG_SCRIPT --> para eu colar as tags da Monetag.
++- Garanta que a pasta public/ esteja pronta para servir arquivos estáticos na raiz (onde colocarei o sw.js da Monetag).
++2. Layout de Alta Conversão (src/layouts/BlogPost.astro):
++- Crie um visual limpo, estilo portal financeiro moderno, responsivo e rápido.
++- No final de cada artigo, adicione um bloco fixo de destaque ('Quer acessar a planilha e os dados completos desta análise?') com um botão estilizado apontando para uma constante LINK_MONETIZADO definida em src/consts.ts (onde colocarei meu link do Clik.lat).
++3. Robô de Postagem Automática (scripts/auto_post.py):
++- Crie um script em Python que lê feeds RSS públicos de finanças (InfoMoney, G1 Economia e CoinDesk Brasil).
++- Use um arquivo scripts/historico.json para nunca repetir uma notícia já postada.
++- Pegue 1 notícia nova por execução, envie o título e o resumo para a API REST do Google Gemini (usando a variável de ambiente GEMINI_API_KEY e o modelo gemini-2.5-flash) pedindo para escrever um artigo original, informativo, bem estruturado em Markdown (com subtítulos H2/H3, parágrafos curtos e linguagem acessível de finanças) e otimizado para SEO.
++- Salve o artigo na pasta src/content/blog/ com o frontmatter exato exigido pelo schema do Astro (title, description, pubDate, heroImage usando uma imagem padrão válida).
++4. Automação Total via GitHub Actions (.github/workflows/pipeline.yml):
++- Crie um único workflow que roda automaticamente a cada 6 horas (cron: '0 */6 * * *') e também permite execução manual (workflow_dispatch).
++- Esse workflow deve: instalar Node.js v22, Python e dependências (requests, feedparser), rodar scripts/auto_post.py usando ${{ secrets.GEMINI_API_KEY }}, fazer commit e push automático do novo post e do historico.json, e em seguida fazer o build do Astro (npm run build) e deploy automático para o GitHub Pages.
+
+# 2026-12-04 09:16:13.011252
++Continue exatamente de onde parou. Finalize o src/layouts/BlogPost.astro (garantindo o bloco fixo no final do artigo com o botão apontando para LINK_MONETIZADO de src/consts.ts) e execute agora apenas as Tarefas 3 e 4:
++3. Crie scripts/auto_post.py (lendo RSS de finanças InfoMoney, G1 Economia e CoinDesk Brasil, salvando histórico em scripts/historico.json, reescrevendo 1 notícia nova via API REST do Google Gemini gemini-2.5-flash usando GEMINI_API_KEY e salvando em src/content/blog/ com frontmatter válido).
++4. Crie .github/workflows/pipeline.yml (rodando a cada 6 horas + workflow_dispatch, instalando Node 22, Python, requests e feedparser, executando scripts/auto_post.py com ${{ secrets.GEMINI_API_KEY }}, fazendo commit/push e deploy automático no GitHub Pages).
+
+# 2026-12-04 09:45:23.757032
++/clear
++
+
+# 2026-12-04 09:45:58.575547
++/drop astro.config.mjs src/consts.ts src/layouts/BlogPost.astro
++
+
+# 2026-12-04 09:46:32.733324
++"Crie o arquivo scripts/auto_post.py (seja direto no código, sem explicações longas). Ele deve ler feeds RSS de finanças (InfoMoney e G1 Economia), checar scripts/historico.json para não repetir links, pegar 1 notícia nova, enviar título e resumo para a API REST do Google Gemini (gemini-2.5-flash usando os.environ['GEMINI_API_KEY']) para reescrever como artigo SEO em Markdown, e salvar em src/content/blog/ com frontmatter (title, description, pubDate, heroImage: '../../assets/blog-placeholder-1.jpg')."
+
+# 2026-12-04 09:49:22.942606
++Crie o arquivo .github/workflows/pipeline.yml (seja direto no código, sem explicações longas). Ele deve ter permissão contents: write, pages: write e id-token: write, rodar a cada 6 horas (cron: '0 */6 * * *') e via workflow_dispatch, instalar Node 22, Python, requests e feedparser, rodar python scripts/auto_post.py com ${{ secrets.GEMINI_API_KEY }}, fazer commit e push automático se houver arquivo novo, e depois rodar npm install --legacy-peer-deps && npm run build fazendo deploy da pasta dist no GitHub Pages.
++
+
+# 2026-12-04 09:50:19.169162
++/exit
++
