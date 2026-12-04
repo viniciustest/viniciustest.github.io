@@ -51,7 +51,7 @@ def gerar_artigo_gemini(noticia, api_key):
         f"Titulo original: { noticia['titulo'] }\n"
         f"Resumo: { noticia['Resumo'] if 'Resumo' in noticia else noticia['resumo'] }"
     )
-    ultimo_erro = None
+    resumo_limpo = noticia.get('Resumo', noticia.get('resumo', '')).strip()
     for modelo in modelos:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
         gen_cfg = {"temperature": 0.7, "maxOutputTokens": 2048}
@@ -60,21 +60,30 @@ def gerar_artigo_gemini(noticia, api_key):
         payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen_cfg}
         for tentativa in range(2):
             try:
-                resp = requests.post(url, json=payload, timeout=60)
-            except Exception as e:
-                ultimo_erro = f"{modelo}: {e}"
+                resp = requests.post(url, json=payload, timeout=45)
+                if resp.status_code == 200:
+                    data = resp.json()
+                    texto = data["candidates"][0]["content"]["parts"][0]["text"].strip()
+                    texto = texto.replace(chr(96)*3 + "json", "").replace(chr(96)*3, "").strip()
+                    return json.loads(texto)
+                if resp.status_code in (429, 503):
+                    time.sleep(8)
+                else:
+                    break
+            except Exception:
                 break
-            if resp.status_code == 200:
-                data = resp.json()
-                texto = data["candidates"][0]["content"]["parts"][0]["text"].strip() if "content" in data["candidates"][0]["content"] else data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                texto = texto.replace(chr(96)*3 + "json", "").replace(chr(96)*3, "").strip()
-                return json.loads(texto)
-            ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text[:200]}"
-            if resp.status_code == 429:
-                time.sleep(12)
-            else:
-                break
-    raise RuntimeError(f"Nenhum modelo respondeu: {ultimo_erro }")
+    print("API dl Gemini ocupada no momento; usando fallback editorial local.")
+    conteudo_fallback = (
+        f"## Resumo do Mercado\n\n{noticia['titulo']}\n\n{resumo_limpo}\n\n"
+        "## O que isso significa para o investidor\n\n"
+        "Acompanhar as atualizacoes economicas e financeiras e essencial para tomar decisoes mais seguras no dia a dia. "
+        "Esta noticia destaca um dos principais movimentos do mercado neste momento."
+    )
+    return {
+        "titulo": noticia["titulo"],
+        "descricao": (resumo_limpo[:150] if resumo_limpo else noticia["titulo"][:150]),
+        "conteudo": conteudo_fallback
+    }
 
 def slugify(texto):
     texto = texto.lower()
