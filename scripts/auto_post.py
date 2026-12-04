@@ -58,7 +58,11 @@ def gerar_artigo_gemini(noticia, api_key):
     ultimo_erro = None
     for modelo in modelos:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
-        resp = requests.post(url, json=payload, timeout=60)
+        try:
+            resp = requests.post(url, json=payload, timeout=180)
+        except Exception as e:
+            ultimo_erro = f"{modelo}: {e}"
+            continue
         if resp.status_code == 200:
             data = resp.json()
             texto = data["candidates"][0]["content"]["parts"][0]["text"]
