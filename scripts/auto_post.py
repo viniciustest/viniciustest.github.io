@@ -41,7 +41,7 @@ def buscar_noticia_nova(historico):
     return None
 
 def gerar_artigo_gemini(noticia, api_key):
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
+    modelos = ["gemini-2.0-flash", "gemini-flash-latest", "gemini-2.5-flash-preview-05-20", "gemini-1.5-flash"]
     prompt = (
         "Você é um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
         "Reescreva a notícia abaixo como um artigo original, informativo, aprofundado e otimizado para SEO em português do Brasil.\n"
@@ -55,11 +55,16 @@ def gerar_artigo_gemini(noticia, api_key):
         "contents": [{"parts": [{"text": prompt}]}],
         "generationConfig": {"responseMimeType": "application/json", "temperature": 0.7}
     }
-    resp = requests.post(url, json=payload, timeout=60)
-    resp.raise_for_status()
-    data = resp.json()
-    texto = data["candidates"][0]["content"]["parts"][0]["text"]
-    return json.loads(texto)
+    ultimo_erro = None
+    for modelo in modelos:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
+        resp = requests.post(url, json=payload, timeout=60)
+        if resp.status_code == 200:
+            data = resp.json()
+            texto = data["candidates"][0]["content"]["parts"][0]["text"]
+            return json.loads(texto)
+        ultimo_erro = f"{modelo}: {resp.status_code} - {resp.text}"
+    raise RuntimeError(f"Nenhum modelo Gemini respondeu: {ultimo_erro}")
 
 def slugify(texto):
     texto = texto.lower()
