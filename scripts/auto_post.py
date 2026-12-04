@@ -41,7 +41,7 @@ def buscar_noticia_nova(historico):
     return None
 
 def gerar_artigo_gemini(noticia, api_key):
-    url = f"https://googleapis.com{api_key}"
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={api_key}"
     prompt = (
         "Você é um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
         "Reescreva a notícia abaixo como um artigo original, informativo, aprofundado e otimizado para SEO em português do Brasil.\n"
