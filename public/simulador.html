@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simulador de Rendimento: Poupança vs CDI - Radar Financeiro</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; color: #222; padding: 20px; max-width: 500px; margin: auto; }
+    .card { background: #fff; padding: 20px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { font-size: 20px; color: #0f172a; margin-bottom: 10px; }
+    p { font-size: 14px; color: #555; margin-bottom: 20px; }
+    label { display: block; font-weight: bold; font-size: 14px; margin-bottom: 5px; }
+    input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; box-sizing: border-box; }
+    button { width: 100%; padding: 14px; background: #16a34a; color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; }
+    button:hover { background: #15803d; }
+    .resultado { margin-top: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; border-left: 4px solid #16a34a; display: none; }
+    .linha { margin-bottom: 10px; font-size: 15px; }
+    .destaque { font-weight: bold; color: #16a34a; font-size: 18px; }
+    .poupanca { font-weight: bold; color: #dc2626; }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h1>Simulador: Poupança vs. 100% do CDI</h1>
+  <p>Descubra quanto o seu dinheiro rende parado e quanto você deixa de ganhar na poupança.</p>
+
+  <label for="valor">Valor inicial (R$):</label>
+  <input type="number" id="valor" value="1000" min="1">
+
+  <label for="mensal">Depósito por mês (R$):</label>
+  <input type="number" id="mensal" value="100" min="0">
+
+  <label for="meses">Tempo (em meses):</label>
+  <input type="number" id="meses" value="12" min="1" max="360">
+
+  <button onclick="calcular()">Simular Rendimento Agora</button>
+
+  <div class="resultado" id="resultado">
+    <div class="linha">Total investido do seu bolso: <strong id="totalInvestido"></strong></div>
+    <div class="linha">Na Poupança (~0,55% ao mês): <span class="poupanca" id="resPoupanca"></span></div>
+    <div class="linha">No CDI / Caixinhas (~0,85% líquido/mês): <span class="destaque" id="resCdi"></span></div>
+    <div class="linha" style="margin-top:12px; font-size:13px; color:#444;">
+      Diferença a seu favor: <strong id="diferenca" style="color:#16a34a;"></strong>
+    </div>
+  </div>
+</div>
+
+<script>
+  function formatarMoeda(valor) {
+    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  }
+
+  function calcular() {
+    let inicial = parseFloat(document.getElementById('valor').value) || 0;
+    let mensal = parseFloat(document.getElementById('mensal').value) || 0;
+    let meses = parseInt(document.getElementById('meses').value) || 1;
+
+    let taxaPoupanca = 0.0055; // Média aproximada mensal
+    let taxaCdi = 0.0085;      // Média aproximada 100% CDI já descontando IR
+
+    let totalPoupanca = inicial;
+    let totalCdi = inicial;
+
+    for (let i = 0; i < meses; i++) {
+      totalPoupanca = (totalPoupanca + mensal) * (1 + taxaPoupanca);
+      totalCdi = (totalCdi + mensal) * (1 + taxaCdi);
+    }
+
+    let investido = inicial + (mensal * meses);
+    let dif = totalCdi - totalPoupanca;
+
+    document.getElementById('totalInvestido').innerText = formatarMoeda(investido);
+    document.getElementById('resPoupanca').innerText = formatarMoeda(totalPoupanca);
+    document.getElementById('resCdi').innerText = formatarMoeda(totalCdi);
+    document.getElementById('diferenca').innerText = formatarMoeda(dif);
+    document.getElementById('resultado').style.display = 'block';
+  }
+</script>
+
+</body>
+</html>
+
