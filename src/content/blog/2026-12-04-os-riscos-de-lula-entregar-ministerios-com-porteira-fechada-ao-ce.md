@@ -2,7 +2,7 @@
 title: "Os riscos de Lula entregar ministérios com “porteira fechada” ao Centrão"
 description: "Para Beatriz Rey, presidente precisará estabelecer compromissos sobre políticas públicas com os partidos para preservar o controle sobre as ações do g"
 pubDate: "2026-12-04T14:02:09Z"
-heroImage: "https://unsplash.com1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://images.https://unsplash.com1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80"
 ---
 
 ## Resumo do Mercado
