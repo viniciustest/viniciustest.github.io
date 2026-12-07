@@ -86,7 +86,36 @@ def gerar_artigo_gemini(noticia, api_key):
     }
 
 IMAGENS_FINANCAS = ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80']
-def escolher_imagem(t): return IMAGENS_FINANCAS[abs(hash(t)) % len(IMAGENS_FINANCAS)]
+def escolher_imagem(t):
+    u = "https://unsplash.com"
+    q = "?auto=format&fit=crop&w=1200&q=80"
+    temas = {
+        "futebol": [u+"1579952363873-27f3bade9f55"+q, u+"1508098682722-e99c43a406b2"+q],
+        "loteria": [u+"1518133910546-b6c2fb7d79e0"+q, u+"1605870445919-838d190e8e1b"+q],
+        "politica": [u+"1541872703-74c5e44368f9"+q, u+"1529107386315-e1a2ed48a620"+q],
+        "tecnologia": [u+"1518770660439-4636190af475"+q, u+"1677442136019-21780ecad995"+q],
+        "carros": [u+"1494976388531-d1058494cdd8"+q, u+"1558981403-c5f9899a28bc"+q],
+        "saude": [u+"1505751172876-fa1923c5c528"+q, u+"1584308666744-24d5c474f2ae"+q],
+        "agro": [u+"1500382017468-9049fed747ef"+q, u+"1516467508483-a7212febe31a"+q],
+        "cripto": [u+"1518546305927-5a555bb7020d"+q, u+"1621761191319-c6fb62004040"+q],
+    }
+    chaves = {
+        "futebol": ["futebol","palmeiras","flamengo","corinthians","sao paulo","santos","gremio","inter","atletico","cruzeiro","copa do brasil","liverpool","manchester","clube","campeao"],
+        "loteria": ["mega-sena","quina","lotofacil","lotomania","loteria","dia de sorte","aposta","sorteio"],
+        "politica": ["lula","bolsonaro","senado","camara","congresso","stf","eleic","prefeito","governo","ministro","milei","trump","israel","netanyahu","ira","pec","justica","alcolumbre"],
+        "tecnologia": ["ia ","inteligencia artificial","google","microsoft","apple","meta","nvidia","openai","chatgpt","robo","hacker","ciberseguranca","instagram","tiktok","discord","spacex","chip"],
+        "carros": ["carro","veiculo","ipva","licenciamento","moto","bmw","volkswagen","chevrolet","byd","tesla","pneu","cnh","etanol"],
+        "saude": ["saude","anvisa","vacina","hospital","medico","mpox","emagrecedora","remedio","medicamento"],
+        "agro": ["agro","frango","carne","boi","pecuaria","safra","cana","soja","pessego","maracuja","fazenda"],
+        "cripto": ["bitcoin","btc","cripto","ethereum","binance","blockchain"],
+    }
+    s = t.lower()
+    for a, b in [("á","a"),("à","a"),("â","a"),("ã","a"),("é","e"),("ê","e"),("í","i"),("ó","o"),("ô","o"),("õ","o"),("ú","u"),("ç","c")]:
+        s = s.replace(a, b)
+    for k, pals in chaves.items():
+        if any(w in s for w in pals):
+            return temas[k][abs(hash(t)) % len(temas[k])]
+    return IMAGENS_FINANCAS[abs(hash(t)) % len(IMAGENS_FINANCAS)]
 def slugify(texto):
     texto = texto.lower()
     texto = re.sub(r"[áàâãä]", "a", texto)
