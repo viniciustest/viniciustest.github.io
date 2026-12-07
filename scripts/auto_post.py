@@ -86,18 +86,65 @@ def gerar_artigo_gemini(noticia, api_key):
     }
 
 IMAGENS_FINANCAS = ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80']
-def escolher_imagem(t):
-    u = "https://unsplash.com"
+def escolher_imagem(t, img_rss=""):
+    if img_rss and img_rss.startswith("http") and "Favicon" not in img_rss:
+        return img_rss
+    u = "https://images.unsplash.com/photo-"
     q = "?auto=format&fit=crop&w=1200&q=80"
     temas = {
-        "futebol": [u+"1579952363873-27f3bade9f55"+q, u+"1508098682722-e99c43a406b2"+q],
-        "loteria": [u+"1518133910546-b6c2fb7d79e0"+q, u+"1605870445919-838d190e8e1b"+q],
-        "politica": [u+"1541872703-74c5e44368f9"+q, u+"1529107386315-e1a2ed48a620"+q],
-        "tecnologia": [u+"1518770660439-4636190af475"+q, u+"1677442136019-21780ecad995"+q],
-        "carros": [u+"1494976388531-d1058494cdd8"+q, u+"1558981403-c5f9899a28bc"+q],
-        "saude": [u+"1505751172876-fa1923c5c528"+q, u+"1584308666744-24d5c474f2ae"+q],
-        "agro": [u+"1500382017468-9049fed747ef"+q, u+"1516467508483-a7212febe31a"+q],
-        "cripto": [u+"1518546305927-5a555bb7020d"+q, u+"1621761191319-c6fb62004040"+q],
+        "futebol": [
+            u+"1508098682722-e99c43a406b2"+q,
+            u+"1574629810360-7efbbe195018"+q,
+            u+"1518605368461-1ee7e161cd66"+q,
+            u+"1522778119026-d647f0596c20"+q,
+            u+"1431324155629-1a6deb1dec8d"+q
+        ],
+        "loteria": [
+            u+"1518133910546-b6c2fb7d79e0"+q,
+            u+"1596838132731-3301c3fd4317"+q,
+            u+"1580519542036-c47de6196ba5"+q,
+            u+"1634128221889-82ed6efebfc3"+q
+        ],
+        "politica": [
+            u+"1541872703-74c5e44368f9"+q,
+            u+"1529107386315-e1a2ed48a620"+q,
+            u+"1555848962-6e79363ec58f"+q,
+            u+"1575320181282-9afab399332c"+q,
+            u+"1523292562811-8fa7962a88c8"+q
+        ],
+        "tecnologia": [
+            u+"1518770660439-4636190af475"+q,
+            u+"1677442136019-21780ecad995"+q,
+            u+"1550751827-4bd374c3f58b"+q,
+            u+"1526374965328-7f61d4dc18c5"+q
+        ],
+        "carros": [
+            u+"1494976388531-d1058494cdd8"+q,
+            u+"1492144534655-ae79c964c9d7"+q,
+            u+"1503376780353-7e6692767b70"+q
+        ],
+        "saude": [
+            u+"1505751172876-fa1923c5c528"+q,
+            u+"1584308666744-24d5c474f2ae"+q,
+            u+"1576091160399-112ba8d25d1d"+q
+        ],
+        "agro": [
+            u+"1500382017468-9049fed747ef"+q,
+            u+"1516467508483-a7212febe31a"+q,
+            u+"1500937386664-56d1dfef3854"+q
+        ],
+        "cripto": [
+            u+"1518546305927-5a555bb7020d"+q,
+            u+"1621761191319-c6fb62004040"+q,
+            u+"1622630998477-20aa696ecb05"+q
+        ],
+        "financas": [
+            u+"1611974789855-9c2a0a7236a3"+q,
+            u+"1590283603385-17ffb3a7f29f"+q,
+            u+"1579621970563-ebec560ff3e"+q,
+            u+"1526304640581-d334cdbbf45e"+q,
+            u+"1554224155-6726b3ff858f"+q
+        ]
     }
     chaves = {
         "futebol": ["futebol","palmeiras","flamengo","corinthians","sao paulo","santos","gremio","inter","atletico","cruzeiro","copa do brasil","liverpool","manchester","clube","campeao"],
@@ -114,8 +161,11 @@ def escolher_imagem(t):
         s = s.replace(a, b)
     for k, pals in chaves.items():
         if any(w in s for w in pals):
-            return temas[k][abs(hash(t)) % len(temas[k])]
-    return IMAGENS_FINANCAS[abs(hash(t)) % len(IMAGENS_FINANCAS)]
+            lista = temas[k]
+            return lista[sum(ord(c) for c in t) % len(lista)]
+    lista = temas["financas"]
+    return lista[sum(ord(c) for c in t) % len(lista)]
+
 def slugify(texto):
     texto = texto.lower()
     texto = re.sub(r"[áàâãä]", "a", texto)

@@ -2,7 +2,7 @@
 title: "RD Saúde (RADL3) aprova R$ 165,8 mi em proventos"
 description: "Terão direito ao provento os investidores com posição acionária em 09 de dezembro de 2026 The post RD Saúde (RADL3) aprova R$ 165,8 mi em proventos ap"
 pubDate: "2026-12-05T06:31:48Z"
-heroImage: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1200&q=80"
 ---
 
 ## Resumo do Mercado
