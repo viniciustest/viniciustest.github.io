@@ -2,7 +2,7 @@
 title: "Palmeiras Pentacampeão: O Impacto Financeiro e o Mercado de Ativos por Trás do Título"
 description: "Palmeiras conquista o penta da Copa do Brasil. Entenda como a premiação milionária e o sucesso esportivo impactam o mercado de fan tokens e investimen"
 pubDate: "2026-12-06T23:59:37Z"
-heroImage: "https://images.https://unsplash.com1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O Palmeiras consolidou sua hegemonia no futebol nacional ao vencer o Grêmio por 2 a 1 no Estádio Mané Garrincha, em Brasília, garantindo o pentacampeonato da Copa do Brasil. Para além das quatro linhas, o título sob o comando de Abel Ferreira representa um fôlego financeiro robusto e movimenta o ecossistema de ativos digitais esportivos.
