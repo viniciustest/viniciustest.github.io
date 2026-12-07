@@ -2,7 +2,7 @@
 title: "Anvisa proíbe venda de suplementos alimentares da marca Lux Life; veja detalhes"
 description: "A Anvisa determinou a proibição de venda e uso de alguns produtos da marca Lux Life e todos os lotes dos produtos Vicicury e Gastrizen The post Anvisa"
 pubDate: "2026-12-04T15:20:36Z"
-heroImage: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1200&q=80"
+heroImage: "/imagens/saude.jpg"
 ---
 
 ## Resumo do Mercado

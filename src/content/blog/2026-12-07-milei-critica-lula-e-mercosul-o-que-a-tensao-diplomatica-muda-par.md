@@ -2,7 +2,7 @@
 title: "Milei critica Lula e Mercosul: O que a tensão diplomática muda para o investidor brasileiro"
 description: "Javier Milei volta a atacar políticas de Lula no Mercosul. Entenda os riscos para o comércio exterior e como o impasse afeta a economia e seus investi"
 pubDate: "2026-12-07T07:49:40Z"
-heroImage: "https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80"
+heroImage: "/imagens/politica2.jpg"
 ---
 
 ## O novo capítulo da tensão entre Milei e Lula

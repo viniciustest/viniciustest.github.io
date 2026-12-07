@@ -2,7 +2,7 @@
 title: "Por que sete cidades terão de eleger novos prefeitos neste domingo? Veja lista"
 description: "Eleitores de municípios de São Paulo, Minas Gerais, Maranhão e Rio Grande do Norte voltarão às urnas para escolher prefeitos e vice-prefeitos após dec"
 pubDate: "2026-12-05T23:54:20Z"
-heroImage: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80"
+heroImage: "/imagens/politica.jpg"
 ---
 
 ## Resumo do Mercado
