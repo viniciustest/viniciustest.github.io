@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 */2 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
 
 permissions:
   contents: write
@@ -48,7 +50,7 @@ jobs:
 
       - name: Commit and push new articles
         run: |
-          git add src/content/blog/
+          git add src/content/blog/ scripts/historico.json
           if ! git diff --cached --quiet; then
             git commit -m "feat: novo artigo automático via RSS + Gemini"
             git push
