@@ -90,19 +90,20 @@ def escolher_imagem(t, img_rss=""):
     s = t.lower()
     for a, b in [("á","a"),("à","a"),("â","a"),("ã","a"),("é","e"),("ê","e"),("í","i"),("ó","o"),("ô","o"),("õ","o"),("ú","u"),("ç","c")]:
         s = s.replace(a, b)
+    h = sum(ord(c) for c in t)
     if any(w in s for w in ["futebol","palmeiras","flamengo","corinthians","sao paulo","santos","gremio","inter","atletico","cruzeiro","copa do brasil","liverpool","manchester","clube","campeao","vava"]):
-        return "/imagens/futebol.jpg" if sum(ord(c) for c in t) % 2 == 0 else "/imagens/futebol2.jpg"
+        return "/imagens/futebol.jpg"
     if any(w in s for w in ["mega-sena","quina","lotofacil","lotomania","loteria","dia de sorte","aposta","sorteio"]):
         return "/imagens/loteria.jpg"
     if any(w in s for w in ["lula","bolsonaro","senado","camara","congresso","stf","eleic","prefeito","governo","ministro","milei","trump","israel","netanyahu","ira","pec","justica","alcolumbre","cidades"]):
-        return "/imagens/politica.jpg" if sum(ord(c) for c in t) % 2 == 0 else "/imagens/politica2.jpg"
+        return "/imagens/politica.jpg" if h % 2 == 0 else "/imagens/politica2.jpg"
     if any(w in s for w in ["saude","anvisa","vacina","hospital","medico","mpox","emagrecedora","remedio","medicamento","suplemento"]):
-        return "/imagens/saude.jpg"
+        return "/imagens/saude.jpg" if h % 2 == 0 else "/imagens/saude2.jpg"
     if any(w in s for w in ["ia ","inteligencia artificial","google","microsoft","apple","meta","nvidia","openai","chatgpt","robo","hacker","chip","bateria"]):
-        return "/imagens/tecnologia.jpg"
+        return "/imagens/tecnologia.jpg" if h % 2 == 0 else "/imagens/tecnologia2.jpg"
     if any(w in s for w in ["bitcoin","btc","cripto","ethereum","binance","blockchain"]):
         return "/imagens/cripto.jpg"
-    return "/imagens/financas.jpg" if sum(ord(c) for c in t) % 2 == 0 else "/imagens/financas2.jpg"
+    return "/imagens/financas.jpg" if h % 2 == 0 else "/imagens/financas2.jpg"
 
 
 def slugify(texto):
