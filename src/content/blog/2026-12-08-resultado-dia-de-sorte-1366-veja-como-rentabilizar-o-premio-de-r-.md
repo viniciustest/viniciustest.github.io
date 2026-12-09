@@ -2,6 +2,7 @@
 title: "Resultado Dia de Sorte 1366: Veja Como Rentabilizar o Prêmio de R$ 2,4 Milhões"
 description: "Confira o resultado do concurso 1366 do Dia de Sorte e saiba quanto rende o prêmio de R$ 2,4 milhões em aplicações de renda fixa e investimentos."
 pubDate: "2026-12-08T07:27:16Z"
+heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Bataille_de_Damas_%281148%29_-_Fran%C3%A7ais_22495.jpg/960px-Bataille_de_Damas_%281148%29_-_Fran%C3%A7ais_22495.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 ---
 
 ## O Sorteio do Concurso 1366
