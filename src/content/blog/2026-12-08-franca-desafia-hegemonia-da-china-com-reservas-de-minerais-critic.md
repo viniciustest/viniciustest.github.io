@@ -2,7 +2,7 @@
 title: "França desafia hegemonia da China com reservas de minerais críticos: o que muda para o investidor?"
 description: "França anuncia estratégia para reduzir dependência chinesa em minerais essenciais. Entenda como isso impacta a tecnologia e seus investimentos."
 pubDate: "2026-12-08T20:06:30Z"
-heroImage: "https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Frana%20desafia%20hegemonia%20da%20China%20com%20reservas%20de%20minerais%20cr%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=124"
 ---
 
 # França desafia hegemonia da China com reservas de minerais críticos: o que muda para o investidor?

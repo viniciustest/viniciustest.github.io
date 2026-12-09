@@ -51,7 +51,7 @@ def extrair_imagem_rss(entry, idx):
     m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', html)
     if m and "Favicon" not in m.group(1) and "g1.png" not in m.group(1):
         return m.group(1)
-    return IMAGENS_FALLBACK[idx % len(IMAGENS_FALLBACK)]
+    import urllib.parse; q = urllib.parse.quote("editorial finance news photo " + entry.get("title", "economy")[:50] + ", realistic, no text"); return f"https://image.pollinations.ai/prompt/{q}?width=1200&height=630&nologo=true&seed={int(time.time())+idx}"
 
 def buscar_noticia_nova(h, idx):
     for url in FEEDS:

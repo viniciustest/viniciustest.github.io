@@ -2,7 +2,7 @@
 title: "Lotomania 3007: Resultado e Estratégias para Gerir Grandes Prêmios no Brasil"
 description: "Confira os detalhes do concurso 3007 da Lotomania e aprenda como a gestão financeira e investimentos podem transformar prêmios em patrimônio duradouro"
 pubDate: "2026-12-05T06:32:01Z"
-heroImage: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Lotomania%203007%20Resultado%20e%20Estratgias%20para%20Gerir%20Grandes%20Prm%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=106"
 ---
 
 ## O Sorteio da Lotomania Concurso 3007

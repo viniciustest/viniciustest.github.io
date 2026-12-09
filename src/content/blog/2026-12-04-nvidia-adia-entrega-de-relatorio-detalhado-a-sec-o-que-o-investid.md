@@ -2,7 +2,7 @@
 title: "Nvidia adia entrega de relatório detalhado à SEC: O que o investidor precisa saber"
 description: "Após divulgar resultados do 3º trimestre, Nvidia atrasa o formulário 10-Q. Entenda o impacto dessa decisão para quem investe na gigante dos chips de I"
 pubDate: "2026-12-04T23:01:33Z"
-heroImage: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Nvidia%20adia%20entrega%20de%20relatrio%20detalhado%20%20SEC%20O%20que%20o%20inves%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=103"
 ---
 
 A Nvidia, líder global no setor de chips para Inteligência Artificial, trouxe uma notícia que deixou o mercado em alerta: o adiamento da entrega do seu formulário 10-Q. Embora a companhia tenha apresentado seus números financeiros do terceiro trimestre fiscal no último dia 17 de novembro, o documento que detalha minuciosamente esses dados ainda não foi protocolado.
