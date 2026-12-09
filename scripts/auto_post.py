@@ -1,13 +1,8 @@
-import os
-import json
-import re
-import time
+import os, json, re, time
 from datetime import datetime, timezone
-import feedparser
-import requests
+import feedparser, requests
 
-FEEDS = ["https://www.infomoney.com.br/feed/", "https://g1.globo.com/rss/g1/economia/", "https://br.cointelegraph.com/rss"]
-
+FEEDS = ["https://infomoney.com.br", "https://globo.com", "https://cointelegraph.com"]
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
 
@@ -15,141 +10,79 @@ def carregar_historico():
     if os.path.exists(HISTORICO_PATH):
         try:
             with open(HISTORICO_PATH, "r", encoding="utf-8") as f:
-                return json.load(f)
+                d = json.load(f)
+                return {"links": d, "titulos": []} if isinstance(d, list) else d
         except Exception:
-            return []
-    return []
+            pass
+    return {"links": [], "titulos": []}
 
-def salvar_historico(historico):
+def salvar_historico(h):
     os.makedirs(os.path.dirname(HISTORICO_PATH), exist_ok=True)
     with open(HISTORICO_PATH, "w", encoding="utf-8") as f:
-        json.dump(historico, f, ensure_ascii=False, indent=2)
+        json.dump(h, f, ensure_ascii=False, indent=2)
+def palavras_chave(t):
+    s = re.sub(r"[^a-z0-9\s]", "", t.lower())
+    stop = {"para","com","que","dos","das","uma","como","sobre","apos","mais","pelo","pela","nos","nas","diz","veja","entenda"}
+    return {w for w in s.split() if len(w) > 3 and w not in stop}
 
-def buscar_noticia_nova(historico):
+def tema_repetido(titulo, antigos):
+    novas = palavras_chave(titulo)
+    for a in antigos[-40:]:
+        ant = palavras_chave(a)
+        inter = len(novas & ant)
+        if ant and inter >= 2 and (inter / min(len(novas), len(ant))) >= 0.5:
+            return True
+    return False
+
+def extrair_imagem_rss(entry):
+    for k in ("media_content", "media_thumbnail"):
+        if k in entry and entry[k]:
+            u = entry[k][0].get("url", "")
+            if u.startswith("http"): return u
+    html = entry.get("summary", "") + " " + entry.get("description", "")
+    m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', html)
+    if m and "Favicon" not in m.group(1) and "g1.png" not in m.group(1):
+        return m.group(1)
+    return "https://unsplash.com"
+def buscar_noticia_nova(h):
     for url in FEEDS:
         try:
-            feed = feedparser.parse(url)
-            for entry in feed.entries[:10]:
-                link = entry.get("link", "").strip()
-                titulo = entry.get("title", "").strip()
-                resumo = entry.get("summary", entry.get("description", "")).strip()
-                resumo_limpo = re.sub(r"<[^>]+>", "", resumo)
-                if link and titulo and link not in historico:
-                    return {"titulo": titulo, "resumo": resumo_limpo[:1500], "link": link}
-        except Exception as e:
-            print(f"Erro ao ler feed {url}: {e}")
+            for e in feedparser.parse(url).entries[:12]:
+                lk, ti = e.get("link","").strip(), e.get("title","").strip()
+                res = re.sub(r"<[^>]+>", "", e.get("summary", e.get("description",""))).strip()
+                if lk and ti and lk not in h.get("links",[]) and not tema_repetido(ti, h.get("titulos",[])):
+                    return {"titulo": ti, "resumo": res[:1500], "link": lk, "imagem": extrair_imagem_rss(e)}
+        except Exception as err: print(err)
     return None
 
-def gerar_artigo_gemini(noticia, api_key):
-    modelos = ["gemini-2.5-flash-lite", "gemini-2.5-flash", "gemini-3-flash-preview"]
-    prompt = (
-        "Voce e um jornalista financeiro especializado em economia, investimentos e criptomoedas no Brasil. "
-        "Reescreva a noticia abaixo como um artigo original, informativo e otimizado para SEO em portugues do Brasil.\n"
-        "Regras obrigatorias:\n"
-        "1. Retorne APENAS um JSON valido (sem blocos ```json( com as chaves: 'titulo', 'descricao' (maximo 155 caracteres) e 'conteudo' (texto em Markdown com subtitulos H2 e H3, paragrafos curtos e linguagem clara).\n"
-        "2. Nao invente dados falsos; explique o impacto pratico para o bolso do leitor.\n\n"
-        f"Titulo original: { noticia['titulo'] }\n"
-        f"Resumo: { noticia['Resumo'] if 'Resumo' in noticia else noticia['resumo'] }"
-    )
-    resumo_limpo = noticia.get('Resumo', noticia.get('resumo', '')).strip()
-    for modelo in modelos:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent?key={api_key}"
-        gen_cfg = {"temperature": 0.7, "maxOutputTokens": 2048}
-        if "2.5" in modelo:
-            gen_cfg["thinkingConfig"] = {"thinkingBudget": 0}
-        payload = {"contents": [{"parts": [{"text": prompt}]}], "generationConfig": gen_cfg}
-        for tentativa in range(2):
-            try:
-                resp = requests.post(url, json=payload, timeout=45)
-                if resp.status_code == 200:
-                    data = resp.json()
-                    texto = data["candidates"][0]["content"]["parts"][0]["text"].strip()
-                    texto = texto.replace(chr(96)*3 + "json", "").replace(chr(96)*3, "").strip()
-                    return json.loads(texto)
-                if resp.status_code in (429, 503):
-                    time.sleep(8)
-                else:
-                    break
-            except Exception:
-                break
-    print("API dl Gemini ocupada no momento; usando fallback editorial local.")
-    conteudo_fallback = (
-        f"## Resumo do Mercado\n\n{noticia['titulo']}\n\n{resumo_limpo}\n\n"
-        "## O que isso significa para o investidor\n\n"
-        "Acompanhar as atualizacoes economicas e financeiras e essencial para tomar decisoes mais seguras no dia a dia. "
-        "Esta noticia destaca um dos principais movimentos do mercado neste momento."
-    )
-    return {
-        "titulo": noticia["titulo"],
-        "descricao": (resumo_limpo[:150] if resumo_limpo else noticia["titulo"][:150]),
-        "conteudo": conteudo_fallback
-    }
-
-IMAGENS_FINANCAS = ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80']
-def escolher_imagem(t, img_rss=""):
-    s = t.lower()
-    for a, b in [("á","a"),("à","a"),("â","a"),("ã","a"),("é","e"),("ê","e"),("í","i"),("ó","o"),("ô","o"),("õ","o"),("ú","u"),("ç","c")]:
-        s = s.replace(a, b)
-    h = sum(ord(c) for c in t)
-    if any(w in s for w in ["futebol","palmeiras","flamengo","corinthians","sao paulo","santos","gremio","inter","atletico","cruzeiro","copa do brasil","liverpool","manchester","clube","campeao","vava"]):
-        return "/imagens/futebol.jpg"
-    if any(w in s for w in ["mega-sena","quina","lotofacil","lotomania","loteria","dia de sorte","aposta","sorteio"]):
-        return "/imagens/loteria.jpg"
-    if any(w in s for w in ["lula","bolsonaro","senado","camara","congresso","stf","eleic","prefeito","governo","ministro","milei","trump","israel","netanyahu","ira","pec","justica","alcolumbre","cidades"]):
-        return "/imagens/politica.jpg" if h % 2 == 0 else "/imagens/politica2.jpg"
-    if any(w in s for w in ["saude","anvisa","vacina","hospital","medico","mpox","emagrecedora","remedio","medicamento","suplemento"]):
-        return "/imagens/saude.jpg" if h % 2 == 0 else "/imagens/saude2.jpg"
-    if any(w in s for w in ["ia ","inteligencia artificial","google","microsoft","apple","meta","nvidia","openai","chatgpt","robo","hacker","chip","bateria"]):
-        return "/imagens/tecnologia.jpg" if h % 2 == 0 else "/imagens/tecnologia2.jpg"
-    if any(w in s for w in ["bitcoin","btc","cripto","ethereum","binance","blockchain"]):
-        return "/imagens/cripto.jpg"
-    return "/imagens/financas.jpg" if h % 2 == 0 else "/imagens/financas2.jpg"
-
-
-def slugify(texto):
-    texto = texto.lower()
-    texto = re.sub(r"[áàâãä]", "a", texto)
-    texto = re.sub(r"[éèêë]", "e", texto)
-    texto = re.sub(r"[íìîï]", "i", texto)
-    texto = re.sub(r"[óòôõö]", "o", texto)
-    texto = re.sub(r"[úùûü]", "u", texto)
-    texto = re.sub(r"[ç]", "c", texto)
-    texto = re.sub(r"[^a-z0-9]+", "-", texto).strip("-")
-    return texto[:65] or f"noticia-{int(time.time())}"
+def gerar_artigo_gemini(n, key):
+    p = f"Reescreva como artigo financeiro SEO em PT-BR. Retorne APENAS JSON valido com chaves 'titulo', 'descricao' (max 155 chars) e 'conteudo' (Markdown H2/H3).\nTitulo: {n['titulo']}\nResumo: {n['resumo']}"
+    for m in ["gemini-2.5-flash-lite", "gemini-2.5-flash"]:
+        try:
+            host = "https://googleapis.com"
+            r = requests.post(f"https://{host}/v1beta/models/{m}:generateContent?key={key}", json={"contents":[{"parts":[{"text":p}]}]}, timeout=45)
+            if r.status_code == 200:
+                tx = r.json()["candidates"][0]["content"]["parts"][0]["text"].replace("```json","").replace("```","").strip()
+                return json.loads(tx)
+        except Exception: pass
+    return {"titulo": n["titulo"], "descricao": n["resumo"][:150], "conteudo": f"## Resumo\n\n{n['resumo']}"}
 
 def main():
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    if not api_key:
-        raise RuntimeError("GEMINI_API_KEY nao configurada.")
-
+    key = os.environ.get("GEMINI_API_KEY","").strip()
     for _ in range(3):
-        historico = carregar_historico()
-        noticia = buscar_noticia_nova(historico)
-        if not noticia:
-            print("Sem mais noticias novas.")
-            break
-
-        print("Gerando artigo para:", noticia["titulo"])
-        artigo = gerar_artigo_gemini(noticia, api_key)
-
-        titulo_final = " ".join(str(artigo.get("titulo", noticia["titulo"])).split()).replace(chr(34), "").strip()
-        desc_final = " ".join(str(artigo.get("descricao", noticia.get("resumo", ""))[:150]).split()).replace(chr(34), "").strip()
-        conteudo_md = str(artigo.get("conteudo", "")).strip()
-        data_iso = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        img_url = escolher_imagem(titulo_final) if "escolher_imagem" in globals() else ""
-
+        h = carregar_historico()
+        n = buscar_noticia_nova(h)
+        if not n: break
+        art = gerar_artigo_gemini(n, key)
+        ti = " ".join(str(art.get("titulo", n["titulo"])).split()).replace('"','')
+        de = " ".join(str(art.get("descricao", n["resumo"])[:150]).split()).replace('"','')
+        slug = re.sub(r"[^a-z0-9]+", "-", ti.lower())[:60].strip("-") or str(int(time.time()))
         os.makedirs(BLOG_DIR, exist_ok=True)
-        nome_arquivo = f"{datetime.now().strftime('%Y-%m-%d')}-{slugify(titulo_final)}.md"
-        caminho_arquivo = os.path.join(BLOG_DIR, nome_arquivo)
+        arq = os.path.join(BLOG_DIR, f"{datetime.now().strftime('%Y-%m-%d')}-{slug}.md")
+        with open(arq, "w", encoding="utf-8") as f:
+            f.write(f"---\ntitle: \"{ti}\"\ndescription: \"{de}\"\npubDate: \"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\"\nheroImage: \"{n['imagem']}\"\n---\n\n{art.get('conteudo','')}\n")
+        h.setdefault("links",[]).append(n["link"])
+        h.setdefault("titulos",[]).append(n["titulo"])
+        salvar_historico(h)
 
-        frontmatter = f"---\ntitle: \"{titulo_final}\"\ndescription: \"{desc_final}\"\npubDate: \"{data_iso}\"\nheroImage: \"{img_url}\"\n---\n\n"
-        with open(caminho_arquivo, "w", encoding="utf-8") as f:
-            f.write(frontmatter + conteudo_md + "\n")
-
-        historico.append(noticia["link"])
-        salvar_historico(historico)
-        print("Artigo salvo:", caminho_arquivo)
-        time.sleep(3)
-
-if __name__ == "__main__":
-    main()
+if __name__ == "__main__": main()
