@@ -1,4 +1,3 @@
-import random
 import os, json, re, time
 from datetime import datetime, timezone
 import feedparser, requests
@@ -7,7 +6,7 @@ FEEDS = ['https://www.infomoney.com.br/feed/', 'https://g1.globo.com/rss/g1/econ
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
 
-IMAGENS_FALLBACK = ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1639762681485-074b7f938ba0?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1559526324-4b87b5e36e44?auto=format&fit=crop&w=1200&q=80']
+IMAGENS_FALLBACK = ['https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1518546305927-5a555bb7020d?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80', 'https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1200&q=80']
 
 def carregar_historico():
     if os.path.exists(HISTORICO_PATH):
@@ -52,18 +51,7 @@ def extrair_imagem_rss(entry, idx):
     m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', html)
     if m and "Favicon" not in m.group(1) and "g1.png" not in m.group(1):
         return m.group(1)
-    try:
-        lk = entry.get("link", "")
-        if lk:
-            resp = requests.get(lk, headers={"User-Agent": "Mozilla/5.0"}, timeout=8)
-            og = re.search(r'property=["\']og:image["\'][^>]+content=["\'](https?://[^"\']+)["\']', resp.text)
-            if not og:
-                og = re.search(r'content=["\'](https?://[^"\']+)["\'][^>]+property=["\']og:image["\']', resp.text)
-            if og:
-                return og.group(1)
-    except Exception:
-        pass
-    return random.choice(IMAGENS_FALLBACK)
+    return IMAGENS_FALLBACK[idx % len(IMAGENS_FALLBACK)]
 
 def buscar_noticia_nova(h, idx):
     for url in FEEDS:
