@@ -2,7 +2,7 @@
 title: "O adeus a Vavá: O fim de uma era para o Atlético-MG e o legado dos 'Campeões do Gelo'"
 description: "Morre Vavá, último remanescente da histórica conquista do Atlético-MG na Europa em 1950. Relembre o legado do ídolo e seu impacto institucional no Gal"
 pubDate: "2026-12-05T16:53:07Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20O%20adeus%20a%20Vav%20O%20fim%20de%20uma%20era%20para%20o%20AtlticoMG%20e%20o%20legado%20d%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=108"
+heroImage: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O futebol brasileiro e a torcida do Atlético Mineiro se despedem de uma figura lendária. Faleceu aos 97 anos Walter José de Souza, conhecido carinhosamente como Vavá. Ele era o último sobrevivente da histórica delegação que excursionou pela Europa em 1950, rendendo ao clube o título simbólico de 'Campeão do Gelo', um dos pilares da identidade alvinegra.

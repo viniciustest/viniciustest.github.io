@@ -2,7 +2,7 @@
 title: "Mega-Sena: Quanto rende o prêmio de R$ 128 milhões no Tesouro Direto e CDB?"
 description: "Ganhou na loteria? Veja como investir R$ 128 milhões na renda fixa e garantir rendimentos mensais superiores a R$ 1 milhão com segurança e liquidez."
 pubDate: "2026-12-06T16:52:21Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20MegaSena%20Quanto%20rende%20o%20prmio%20de%20R%20128%20milhes%20no%20Tesouro%20Dir%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=114"
+heroImage: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80"
 ---
 
 A sorte grande bateu à porta de um morador de Brejo Santo, no Ceará. O prêmio de R$ 128 milhões da Mega-Sena saiu para uma aposta única, transformando instantaneamente o novo milionário em um dos maiores investidores individuais da região. 

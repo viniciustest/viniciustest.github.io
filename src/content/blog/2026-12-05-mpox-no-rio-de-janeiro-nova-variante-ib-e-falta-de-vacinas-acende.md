@@ -2,7 +2,7 @@
 title: "Mpox no Rio de Janeiro: Nova variante Ib e falta de vacinas acendem alerta econômico"
 description: "Entenda o avanço da nova linhagem da Mpox no Rio, a escassez de vacinas e como essa crise de saúde pode impactar a economia e o seu bolso."
 pubDate: "2026-12-05T16:53:20Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Mpox%20no%20Rio%20de%20Janeiro%20Nova%20variante%20Ib%20e%20falta%20de%20vacinas%20a%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=107"
+heroImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O cenário epidemiológico no Rio de Janeiro ganha novos contornos de preocupação com a confirmação do avanço da nova linhagem da Mpox, o subclado Ib. Com o registro de duas mortes em 2026 e a identificação de uma maior predominância desta variante nas amostras analisadas, especialistas ligam o sinal de alerta para a saúde pública e para os reflexos econômicos que o surto pode gerar.

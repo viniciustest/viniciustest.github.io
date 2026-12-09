@@ -2,7 +2,7 @@
 title: "Crise em Israel: Netanyahu ataca Eisenkot e gera novos riscos para o mercado global"
 description: "Netanyahu ameaça derrubar governo de Eisenkot. Veja como a tensão política em Israel impacta o dólar, o petróleo e seus investimentos no Brasil."
 pubDate: "2026-12-07T07:49:53Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Crise%20em%20Israel%20Netanyahu%20ataca%20Eisenkot%20e%20gera%20novos%20riscos%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=118"
+heroImage: "https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=1200&q=80"
 ---
 
 # Crise em Israel: Netanyahu ataca Eisenkot e gera novos riscos para o mercado global

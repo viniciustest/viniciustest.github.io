@@ -2,7 +2,7 @@
 title: "Lotomania 3008: Confira o Resultado e Saiba Como Rentabilizar o Prêmio"
 description: "Veja os números do concurso 3008 da Lotomania e aprenda estratégias financeiras para transformar o prêmio em renda passiva e segurança para o futuro."
 pubDate: "2026-12-08T07:27:27Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Lotomania%203008%20Confira%20o%20Resultado%20e%20Saiba%20Como%20Rentabilizar%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=126"
+heroImage: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O concurso 3008 da Lotomania, realizado nesta segunda-feira (7), movimentou o cenário das loterias no Brasil. Com um prêmio acumulado atraente, milhares de apostadores aguardavam o sorteio das 20 dezenas que podem mudar o patamar financeiro de qualquer cidadão.

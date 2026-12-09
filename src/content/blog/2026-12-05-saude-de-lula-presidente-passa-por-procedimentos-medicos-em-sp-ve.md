@@ -2,7 +2,7 @@
 title: "Saúde de Lula: Presidente passa por procedimentos médicos em SP; veja impactos"
 description: "Presidente Lula realiza cirurgias eletivas no Hospital Sírio-Libanês. Saiba detalhes dos procedimentos e como a estabilidade política influencia o mer"
 pubDate: "2026-12-05T23:54:00Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Sade%20de%20Lula%20Presidente%20passa%20por%20procedimentos%20mdicos%20em%20SP%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=109"
+heroImage: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
 ---
 
 ## Presidente Lula passa por procedimentos eletivos em São Paulo

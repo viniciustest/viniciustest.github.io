@@ -2,7 +2,7 @@
 title: "Grêmio x Palmeiras: Além do campo, o que a final da Copa do Brasil representa para as finanças dos clubes"
 description: "Saiba onde assistir Grêmio x Palmeiras e entenda como a premiação milionária da Copa do Brasil impacta o caixa e o valor de mercado das equipes."
 pubDate: "2026-12-06T16:52:33Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Grmio%20x%20Palmeiras%20Alm%20do%20campo%20o%20que%20a%20final%20da%20Copa%20do%20Bras%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=112"
+heroImage: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=80"
 ---
 
 # Grêmio x Palmeiras: Onde assistir e o impacto financeiro da grande final

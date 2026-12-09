@@ -2,7 +2,7 @@
 title: "Crise no Manchester United: Protestos de Torcedores e o Impacto nas Ações do Clube"
 description: "Protesto de torcedores do Manchester United atrasa jogo e acende alerta para investidores. Entenda o impacto financeiro e os riscos para as ações do c"
 pubDate: "2026-12-05T16:52:45Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Crise%20no%20Manchester%20United%20Protestos%20de%20Torcedores%20e%20o%20Impac%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=105"
+heroImage: "https://images.unsplash.com/photo-1535320903710-d993d3d77d29?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O Manchester United voltou a ser o centro das atenções na Inglaterra, mas desta vez o motivo não foi o desempenho técnico em campo. Um protesto organizado por mais de uma centena de torcedores impediu a saída do ônibus da equipe do centro de treinamento, resultando em um atraso de quase duas horas para o início da partida contra o Coventry.

@@ -2,7 +2,7 @@
 title: "Quina acumula e prêmio de R$ 5,2 milhões atrai apostadores: Vale a pena o risco?"
 description: "A Quina acumulou e pode pagar R$ 5,2 milhões nesta segunda-feira (7). Veja como apostar e quanto esse valor rende em investimentos de renda fixa."
 pubDate: "2026-12-06T16:52:46Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Quina%20acumula%20e%20prmio%20de%20R%2052%20milhes%20atrai%20apostadores%20Vale%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=116"
+heroImage: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80"
 ---
 
 ## Quina acumula e prêmio chega a R$ 5,2 milhões

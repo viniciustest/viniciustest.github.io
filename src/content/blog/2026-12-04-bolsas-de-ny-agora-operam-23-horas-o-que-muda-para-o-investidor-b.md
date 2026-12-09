@@ -2,7 +2,7 @@
 title: "Bolsas de NY agora operam 23 horas: O que muda para o investidor brasileiro?"
 description: "As bolsas de Nova York ampliam o horário de negociação para 23 horas por dia. Entenda o impacto na liquidez e como isso afeta seus investimentos no Br"
 pubDate: "2026-12-04T23:01:53Z"
-heroImage: "https://image.pollinations.ai/prompt/editorial%20finance%20news%20photo%20Bolsas%20de%20NY%20agora%20operam%2023%20horas%20O%20que%20muda%20para%20o%20investi%2C%20realistic%2C%20no%20text?width=1200&height=630&nologo=true&seed=101"
+heroImage: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80"
 ---
 
 A partir deste domingo, o mercado financeiro global entra em uma nova era. A NYSE Arca, uma das principais plataformas eletrônicas da Bolsa de Valores de Nova York (NYSE), passará a operar durante 23 horas por dia, de segunda a sexta-feira. 
