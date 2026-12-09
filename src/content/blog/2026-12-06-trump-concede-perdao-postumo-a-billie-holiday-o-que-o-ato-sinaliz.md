@@ -2,7 +2,7 @@
 title: "Trump concede perdão póstumo a Billie Holiday: O que o ato sinaliza para a justiça e o mercado"
 description: "Donald Trump perdoa a lenda do jazz Billie Holiday por condenação de 1947. Entenda o simbolismo por trás da decisão e seus reflexos na política de dro"
 pubDate: "2026-12-06T06:17:40Z"
-heroImage: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=1200&q=80"
+heroImage: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O ex-presidente dos Estados Unidos, Donald Trump, anunciou oficialmente a concessão de um perdão póstumo à lendária cantora de jazz **Billie Holiday**. A decisão, confirmada pelo Departamento de Justiça, encerra simbolicamente um processo que remonta a 1947, quando a artista foi condenada por posse de entorpecentes.
