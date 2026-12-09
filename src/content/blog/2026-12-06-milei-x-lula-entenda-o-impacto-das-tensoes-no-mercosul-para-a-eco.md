@@ -2,7 +2,7 @@
 title: "Milei x Lula: Entenda o impacto das tensões no Mercosul para a economia e seu bolso"
 description: "Javier Milei volta a criticar políticas de Lula no Mercosul. Veja como o embate entre Brasil e Argentina pode afetar investimentos e o comércio exteri"
 pubDate: "2026-12-06T23:59:14Z"
-heroImage: "../../assets/imagens/politica.jpg"
+heroImage: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O cenário diplomático na América do Sul voltou a esquentar. O presidente da Argentina, Javier Milei, utilizou suas redes sociais para disparar novas críticas ao presidente brasileiro, Luiz Inácio Lula da Silva. O ponto central da divergência, desta vez, foca nas políticas comerciais e no futuro do Mercosul.

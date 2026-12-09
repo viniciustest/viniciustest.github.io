@@ -2,7 +2,7 @@
 title: "Eleições Suplementares em 7 Cidades: O Impacto da Gestão Municipal na Economia Local"
 description: "Sete cidades brasileiras voltam às urnas para eleger prefeitos. Entenda os motivos e como a nova gestão impacta o seu bolso e a economia regional."
 pubDate: "2026-12-06T06:18:04Z"
-heroImage: "../../assets/imagens/politica.jpg"
+heroImage: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80"
 ---
 
 Neste domingo, eleitores de sete municípios espalhados pelos estados de São Paulo, Minas Gerais, Maranhão e Rio Grande do Norte retornarão às urnas. Diferente do calendário eleitoral tradicional, essas cidades passarão por **eleições suplementares** para definir quem ocupará as cadeiras de prefeito e vice-prefeito.

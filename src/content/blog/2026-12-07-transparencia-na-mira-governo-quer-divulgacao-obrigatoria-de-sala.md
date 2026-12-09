@@ -2,7 +2,7 @@
 title: "Transparência na Mira: Governo Quer Divulgação Obrigatória de Salários nos Três Poderes"
 description: "Nova medida busca expor pagamentos acima do teto constitucional no Legislativo, Executivo e Judiciário. Veja o impacto para a economia e seu bolso."
 pubDate: "2026-12-07T21:29:39Z"
-heroImage: "../../assets/imagens/politica2.jpg"
+heroImage: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80"
 ---
 
 ## Transparência no setor público: o fim do 'sigilo' nos vencimentos
