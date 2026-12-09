@@ -1,0 +1,61 @@
+name: Auto Post & Deploy
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  auto-post-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install requests feedparser
+
+      - name: Run auto_post.py
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/auto_post.py
+
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit and push new articles
+        run: |
+          git add src/content/blog/ scripts/historico.json
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: novos artigos originais via RSS + Gemini"
+            git push
+          else
+            echo "Nenhum arquivo novo para commitar."
+          fi
+
+      - name: Install Node dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build project
+        run: npm run build

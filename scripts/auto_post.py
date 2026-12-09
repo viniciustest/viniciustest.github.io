@@ -2,9 +2,20 @@ import os, json, re, time
 from datetime import datetime, timezone
 import feedparser, requests
 
-FEEDS = ["https://infomoney.com.br", "https://globo.com", "https://cointelegraph.com"]
+FEEDS = [
+    "https://infomoney.com.br",
+    "https://globo.com",
+    "https://cointelegraph.com"
+]
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
+
+IMAGENS_FALLBACK = [
+    "https://unsplash.com",
+    "https://unsplash.com",
+    "https://unsplash.com",
+    "https://unsplash.com"
+]
 
 def carregar_historico():
     if os.path.exists(HISTORICO_PATH):
@@ -20,6 +31,12 @@ def salvar_historico(h):
     os.makedirs(os.path.dirname(HISTORICO_PATH), exist_ok=True)
     with open(HISTORICO_PATH, "w", encoding="utf-8") as f:
         json.dump(h, f, ensure_ascii=False, indent=2)
+
+def limpar_texto_rss(texto):
+    texto = re.sub(r"<[^>]+>", " ", texto)
+    texto = re.sub(r"The post .*? appeared first on .*?\.?", "", texto, flags=re.IGNORECASE)
+    return " ".join(texto.split()).strip()
+
 def palavras_chave(t):
     s = re.sub(r"[^a-z0-9\s]", "", t.lower())
     stop = {"para","com","que","dos","das","uma","como","sobre","apos","mais","pelo","pela","nos","nas","diz","veja","entenda"}
@@ -27,14 +44,14 @@ def palavras_chave(t):
 
 def tema_repetido(titulo, antigos):
     novas = palavras_chave(titulo)
-    for a in antigos[-40:]:
+    for a in antigos[-50:]:
         ant = palavras_chave(a)
         inter = len(novas & ant)
-        if ant and inter >= 2 and (inter / min(len(novas), len(ant))) >= 0.5:
+        if ant and inter >= 2 and (inter / min(len(novas), len(ant))) >= 0.45:
             return True
     return False
 
-def extrair_imagem_rss(entry):
+def extrair_imagem_rss(entry, idx):
     for k in ("media_content", "media_thumbnail"):
         if k in entry and entry[k]:
             u = entry[k][0].get("url", "")
@@ -43,45 +60,81 @@ def extrair_imagem_rss(entry):
     m = re.search(r'<img[^>]+src=["\'](https?://[^"\']+)["\']', html)
     if m and "Favicon" not in m.group(1) and "g1.png" not in m.group(1):
         return m.group(1)
-    return "https://unsplash.com"
-def buscar_noticia_nova(h):
+    return IMAGENS_FALLBACK[idx % len(IMAGENS_FALLBACK)]
+
+def buscar_noticia_nova(h, idx):
     for url in FEEDS:
         try:
-            for e in feedparser.parse(url).entries[:12]:
-                lk, ti = e.get("link","").strip(), e.get("title","").strip()
-                res = re.sub(r"<[^>]+>", "", e.get("summary", e.get("description",""))).strip()
-                if lk and ti and lk not in h.get("links",[]) and not tema_repetido(ti, h.get("titulos",[])):
-                    return {"titulo": ti, "resumo": res[:1500], "link": lk, "imagem": extrair_imagem_rss(e)}
-        except Exception as err: print(err)
+            feed = feedparser.parse(url)
+            for e in feed.entries[:15]:
+                lk = e.get("link", "").strip()
+                ti = e.get("title", "").strip()
+                res = limpar_texto_rss(e.get("summary", e.get("description", "")))
+                if lk and ti and lk not in h.get("links", []) and not tema_repetido(ti, h.get("titulos", [])):
+                    return {"titulo": ti, "resumo": res[:1500], "link": lk, "imagem": extrair_imagem_rss(e, idx)}
+        except Exception as err:
+            print(f"Erro no feed {url}: {err}")
     return None
 
 def gerar_artigo_gemini(n, key):
-    p = f"Reescreva como artigo financeiro SEO em PT-BR. Retorne APENAS JSON valido com chaves 'titulo', 'descricao' (max 155 chars) e 'conteudo' (Markdown H2/H3).\nTitulo: {n['titulo']}\nResumo: {n['resumo']}"
-    for m in ["gemini-2.5-flash-lite", "gemini-2.5-flash"]:
+    if not key:
+        return None
+    prompt = (
+        "Você é um jornalista financeiro sênior escrevendo para o blog Radar Financeiro. "
+        "Com base na notícia abaixo, escreva um artigo original, completo, informativo e otimizado para SEO em Português do Brasil (mínimo de 4 parágrafos bem estruturados com subtítulos H2 e H3 em Markdown). "
+        "NUNCA mencione a fonte original ou frases como 'appeared first on'. "
+        "Retorne APENAS um JSON válido com as chaves: 'titulo', 'descricao' (máximo 155 caracteres) e 'conteudo'.\n\n"
+        f"Notícia base: {n['titulo']}\nDetalhes: {n['resumo']}"
+    )
+    for modelo in ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
         try:
-            r = requests.post(f"https://googleapis.com/v1beta/models/{m}:generateContent?key={key}", json={"contents":[{"parts":[{"text":p}]}]}, timeout=45)
+            r = requests.post(
+                f"https://googleapis.com{modelo}:generateContent?key={key}",
+                json={"contents": [{"parts": [{"text": prompt}]}]},
+                timeout=45
+            )
             if r.status_code == 200:
-                tx = r.json()["candidates"][0]["content"]["parts"][0]["text"].replace("```json","").replace("```","").strip()
+                tx = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                tx = re.sub(r"^```json\s*|\s*```$", "", tx.strip())
                 return json.loads(tx)
-        except Exception: pass
-    return {"titulo": n["titulo"], "descricao": n["resumo"][:150], "conteudo": f"## Resumo\n\n{n['resumo']}"}
+            else:
+                print(f"Erro API Gemini ({modelo}): {r.status_code} - {r.text}")
+        except Exception as e:
+            print(f"Exceção Gemini ({modelo}): {e}")
+    return None
 
 def main():
-    key = os.environ.get("GEMINI_API_KEY","").strip()
-    for _ in range(3):
+    key = os.environ.get("GEMINI_API_KEY", "").strip()
+    for i in range(3):
         h = carregar_historico()
-        n = buscar_noticia_nova(h)
-        if not n: break
+        n = buscar_noticia_nova(h, i)
+        if not n:
+            print("Nenhuma notícia inédita encontrada.")
+            break
         art = gerar_artigo_gemini(n, key)
-        ti = " ".join(str(art.get("titulo", n["titulo"])).split()).replace('"','')
-        de = " ".join(str(art.get("descricao", n["resumo"])[:150]).split()).replace('"','')
+        if not art:
+            print(f"Pulando '{n['titulo']}' pois a IA não respondeu (evitando post copiado).")
+            continue
+        ti = " ".join(str(art.get("titulo", n["titulo"])).split()).replace('"', '')
+        de = " ".join(str(art.get("descricao", n["resumo"])[:155]).split()).replace('"', '')
+        conteudo = art.get("conteudo", "").strip()
         slug = re.sub(r"[^a-z0-9]+", "-", ti.lower())[:60].strip("-") or str(int(time.time()))
         os.makedirs(BLOG_DIR, exist_ok=True)
         arq = os.path.join(BLOG_DIR, f"{datetime.now().strftime('%Y-%m-%d')}-{slug}.md")
         with open(arq, "w", encoding="utf-8") as f:
-            f.write(f"---\ntitle: \"{ti}\"\ndescription: \"{de}\"\npubDate: \"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\"\nheroImage: \"{n['imagem']}\"\n---\n\n{art.get('conteudo','')}\n")
-        h.setdefault("links",[]).append(n["link"])
-        h.setdefault("titulos",[]).append(n["titulo"])
+            f.write(
+                f"---\n"
+                f"title: \"{ti}\"\n"
+                f"description: \"{de}\"\n"
+                f"pubDate: \"{datetime.now(timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\"\n"
+                f"heroImage: \"{n['imagem']}\"\n"
+                f"---\n\n{conteudo}\n"
+            )
+        print(f"Artigo criado: {arq}")
+        h.setdefault("links", []).append(n["link"])
+        h.setdefault("titulos", []).append(n["titulo"])
         salvar_historico(h)
+        time.sleep(2)
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    main()
