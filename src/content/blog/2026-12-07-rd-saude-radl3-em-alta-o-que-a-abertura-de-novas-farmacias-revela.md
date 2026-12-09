@@ -2,7 +2,6 @@
 title: "RD Saúde (RADL3) em alta: O que a abertura de novas farmácias revela sobre o futuro da empresa"
 description: "Ações da RD Saúde (RADL3) sobem após anúncio de expansão. Entenda como a abertura de novas lojas impacta a estratégia de crescimento e seus investimen"
 pubDate: "2026-12-07T21:30:28Z"
-heroImage: "https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&w=1200&q=80"
 ---
 
 As ações da RD Saúde (RADL3) registraram valorização no pregão recente, impulsionadas pelo anúncio de um novo plano de expansão física. A gigante do varejo farmacêutico brasileiro confirmou a abertura de novas unidades, sinalizando que a estratégia de domínio de mercado continua acelerada.

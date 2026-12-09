@@ -2,7 +2,6 @@
 title: "Lei de Dosimetria: Como a possível revisão da inelegibilidade de Bolsonaro afeta o mercado"
 description: "Entenda o que é a Lei de Dosimetria e como a possível redução da pena de Bolsonaro pode gerar volatilidade no mercado financeiro e impactar seus ativo"
 pubDate: "2026-12-08T07:27:38Z"
-heroImage: "https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80"
 ---
 
 O cenário político brasileiro volta a ser o centro das atenções dos investidores com a análise da chamada **Lei de Dosimetria** pelo Tribunal Superior Eleitoral (TSE). O ministro Alexandre de Moraes deve avaliar se os novos parâmetros de punição podem ser aplicados ao caso do ex-presidente Jair Bolsonaro, o que poderia, em tese, reduzir seu período de inelegibilidade.
