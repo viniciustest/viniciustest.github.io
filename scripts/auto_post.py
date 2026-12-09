@@ -2,20 +2,11 @@ import os, json, re, time
 from datetime import datetime, timezone
 import feedparser, requests
 
-FEEDS = [
-    "https://https://infomoney.com.br/feed/",
-    "https://https://globo.com",
-    "https://https://cointelegraph.com"
-]
+FEEDS = ['https://https://infomoney.com.br/feed/', 'https://https://globo.com', 'https://https://cointelegraph.com']
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
 
-IMAGENS_FALLBACK = [
-    "https://https://unsplash.com",
-    "https://https://unsplash.com",
-    "https://https://unsplash.com",
-    "https://https://unsplash.com"
-]
+IMAGENS_FALLBACK = ['https://https://unsplash.com', 'https://https://unsplash.com', 'https://https://unsplash.com', 'https://https://unsplash.com']
 
 def carregar_historico():
     if os.path.exists(HISTORICO_PATH):
