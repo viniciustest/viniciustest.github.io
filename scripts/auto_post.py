@@ -2,11 +2,11 @@ import os, json, re, time
 from datetime import datetime, timezone
 import feedparser, requests
 
-FEEDS = ['https://www.infomoney.com.br/feed/', 'https://globo.com/rss/g1/economia/', 'https://cointelegraph.com/rss']
+FEEDS = ['https://www.infomoney.com.br/feed/', 'https:https://globo.com/rss/g1/economia/', 'https:https://cointelegraph.com/rss']
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
 
-IMAGENS_FALLBACK = ['https://unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https://unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https://unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80', 'https://unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80']
+IMAGENS_FALLBACK = ['https:https://unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=1200&q=80', 'https:https://unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1200&q=80', 'https:https://unsplash.com/photo-1526304640581-d334cdbbf45e?auto=format&fit=crop&w=1200&q=80', 'https:https://unsplash.com/photo-1579621970563-ebec560ff3e?auto=format&fit=crop&w=1200&q=80']
 
 def carregar_historico():
     if os.path.exists(HISTORICO_PATH):
@@ -80,7 +80,7 @@ def gerar_artigo_gemini(n, key):
     for modelo in ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
         try:
             r = requests.post(
-                f"https://googleapis.com/v1beta/models/{modelo}:generateContent?key={key}",
+                f"https://https://googleapis.com/v1beta/models/{modelo}:generateContent?key={key}",
                 json={"contents": [{"parts": [{"text": prompt}]}]},
                 timeout=45
             )
