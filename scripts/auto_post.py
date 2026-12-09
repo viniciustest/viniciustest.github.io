@@ -59,8 +59,7 @@ def gerar_artigo_gemini(n, key):
     p = f"Reescreva como artigo financeiro SEO em PT-BR. Retorne APENAS JSON valido com chaves 'titulo', 'descricao' (max 155 chars) e 'conteudo' (Markdown H2/H3).\nTitulo: {n['titulo']}\nResumo: {n['resumo']}"
     for m in ["gemini-2.5-flash-lite", "gemini-2.5-flash"]:
         try:
-            host = "https://googleapis.com"
-            r = requests.post(f"https://{host}/v1beta/models/{m}:generateContent?key={key}", json={"contents":[{"parts":[{"text":p}]}]}, timeout=45)
+            r = requests.post(f"https://googleapis.com/v1beta/models/{m}:generateContent?key={key}", json={"contents":[{"parts":[{"text":p}]}]}, timeout=45)
             if r.status_code == 200:
                 tx = r.json()["candidates"][0]["content"]["parts"][0]["text"].replace("```json","").replace("```","").strip()
                 return json.loads(tx)
