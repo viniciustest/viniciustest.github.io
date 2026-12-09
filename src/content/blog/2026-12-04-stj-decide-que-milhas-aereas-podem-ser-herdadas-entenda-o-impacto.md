@@ -2,6 +2,7 @@
 title: "STJ decide que milhas aéreas podem ser herdadas: entenda o impacto no seu patrimônio"
 description: "O STJ considerou abusiva a regra que cancelava milhas após a morte do titular. Saiba como a decisão contra a Gol protege o patrimônio digital das famílias."
 pubDate: "2026-12-04T13:58:54Z"
+heroImage: "/capas/capa-01.jpg"
 ---
 
 ## Uma vitória para o consumidor: milhas como patrimônio

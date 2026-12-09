@@ -33,9 +33,9 @@ main{width:1120px;max-width:calc(100% - 2em);margin:auto;padding:1.5em 1em 3em}
 <Header />
 <main>
 <div class="topbar"><span><span class="badge-live">MERCADO HOJE</span> Radar Financeiro</span><span></span></div>
-{destaque && (<a class="featured" href={`/blog/${destaque.id}/`}>{destaque.data.heroImage && <img src={typeof destaque.data.heroImage === 'string' ? destaque.data.heroImage : destaque.data.heroImage.src} alt={destaque.data.title} />}<div class="featured-body"><span class="tag">Destaque</span><h1>{destaque.data.title}</h1><p>{destaque.data.description}</p><small><FormattedDate date={destaque.data.pubDate} /></small></div></a>)}
+{destaque && (<a class="featured" href={`/blog/${destaque.id}/`}>{destaque.data.heroImage && <img src={destaque.data.heroImage} alt={destaque.data.title} />}<div class="featured-body"><span class="tag">Destaque</span><h1>{destaque.data.title}</h1><p>{destaque.data.description}</p><small><FormattedDate date={destaque.data.pubDate} /></small></div></a>)}
 <h2>Últimas Notícias</h2>
-<ul class="grid">{demais.map((post) => (<li class="card"><a href={`/blog/${post.id}/`}>{post.data.heroImage && <img src={typeof post.data.heroImage === 'string' ? post.data.heroImage : post.data.heroImage.src} alt={post.data.title} loading="lazy" />}<div class="card-body"><span class="tag">Finanças</span><h3>{post.data.title}</h3><p>{post.data.description}</p><small><FormattedDate date={post.data.pubDate} /></small></div></a></li>))}</ul>
+<ul class="grid">{demais.map((post) => (<li class="card"><a href={`/blog/${post.id}/`}>{post.data.heroImage && <img src={post.data.heroImage} alt={post.data.title} loading="lazy" />}<div class="card-body"><span class="tag">Finanças</span><h3>{post.data.title}</h3><p>{post.data.description}</p><small><FormattedDate date={post.data.pubDate} /></small></div></a></li>))}</ul>
 </main>
 <Footer />
 </body>
