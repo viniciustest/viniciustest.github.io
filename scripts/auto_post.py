@@ -3,18 +3,18 @@ from datetime import datetime, timezone
 import feedparser, requests
 
 FEEDS = [
-    "https://infomoney.com.br",
-    "https://globo.com",
-    "https://cointelegraph.com"
+    "https://https://infomoney.com.br/feed/",
+    "https://https://globo.com",
+    "https://https://cointelegraph.com"
 ]
 HISTORICO_PATH = "scripts/historico.json"
 BLOG_DIR = "src/content/blog"
 
 IMAGENS_FALLBACK = [
-    "https://unsplash.com",
-    "https://unsplash.com",
-    "https://unsplash.com",
-    "https://unsplash.com"
+    "https://https://unsplash.com",
+    "https://https://unsplash.com",
+    "https://https://unsplash.com",
+    "https://https://unsplash.com"
 ]
 
 def carregar_historico():
@@ -89,7 +89,7 @@ def gerar_artigo_gemini(n, key):
     for modelo in ["gemini-2.5-flash", "gemini-2.5-flash-lite"]:
         try:
             r = requests.post(
-                f"https://googleapis.com{modelo}:generateContent?key={key}",
+                f"https://https://googleapis.com{modelo}:generateContent?key={key}",
                 json={"contents": [{"parts": [{"text": prompt}]}]},
                 timeout=45
             )
