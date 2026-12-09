@@ -2,7 +2,7 @@
 title: "Dia de Sorte: confira o resultado do concurso 1364 sorteado nesta sexta-feira (4)"
 description: "O prêmio estimado para este concurso era de R$ 1,7 milhão. The post Dia de Sorte: confira o resultado do concurso 1364 sorteado nesta sexta-feira (4)"
 pubDate: "2026-12-05T06:31:34Z"
-heroImage: "/imagens/loteria.jpg"
+heroImage: "../../assets/imagens/loteria.jpg"
 ---
 
 ## Resumo do Mercado

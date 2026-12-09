@@ -2,7 +2,7 @@
 title: "“Tempos difíceis pedem medidas complexas”, diz Trabuco sobre novo ajuste fiscal"
 description: "Proposta anunciada pelo governo federal nesta segunda-feira (7) prevê a economia de R$ 300 bilhões até 2030 The post &#8220;Tempos difíceis pedem medi"
 pubDate: "2026-12-07T19:49:17Z"
-heroImage: "/imagens/financas2.jpg"
+heroImage: "../../assets/imagens/financas2.jpg"
 ---
 
 ## Resumo do Mercado
