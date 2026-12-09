@@ -2,7 +2,7 @@
 title: "Tesouro Direto sai do ar em meio a reação negativa do mercado a pacote fiscal"
 description: "Prefixados chegaram a cair até 26 pontos-base em relação à abertura, mas o movimento se inverteu durante a apresentação das medidas, que incluem uma P"
 pubDate: "2026-12-07T19:49:48Z"
-heroImage: "../../assets/imagens/financas2.jpg"
+heroImage: "/imagens/financas2.jpg"
 ---
 
 ## Resumo do Mercado

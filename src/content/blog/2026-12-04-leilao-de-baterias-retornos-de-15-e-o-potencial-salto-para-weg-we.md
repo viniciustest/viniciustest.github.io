@@ -2,7 +2,7 @@
 title: "Leilão de Baterias: Retornos de 15% e o Potencial Salto para WEG (WEGE3)"
 description: "Entenda como o primeiro leilão de baterias do Brasil pode beneficiar a WEG e o que muda para as geradoras de energia e para o seu bolso."
 pubDate: "2026-12-04T15:20:57Z"
-heroImage: "../../assets/imagens/tecnologia2.jpg"
+heroImage: "/imagens/tecnologia2.jpg"
 ---
 
 O setor elétrico brasileiro está prestes a passar por uma transformação tecnológica significativa com a chegada do primeiro leilão de reserva de capacidade focado em baterias. Analistas de grandes bancos apontam que o certame não apenas moderniza a rede, mas abre janelas de lucro de até 15% para investidores e empresas estratégicas.

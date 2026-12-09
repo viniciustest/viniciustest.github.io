@@ -2,7 +2,7 @@
 title: "Ibovespa: por que índice virou para queda após o anúncio do novo pacote fiscal?"
 description: "O governo apresentou nesta segunda-feira um novo conjunto de medidas fiscais, com iniciativas de contenção de despesas e de elevação de receitas, que"
 pubDate: "2026-12-07T19:50:15Z"
-heroImage: "../../assets/imagens/financas.jpg"
+heroImage: "/imagens/financas.jpg"
 ---
 
 ## Resumo do Mercado

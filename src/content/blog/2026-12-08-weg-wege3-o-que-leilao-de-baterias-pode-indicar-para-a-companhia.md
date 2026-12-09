@@ -2,7 +2,7 @@
 title: "WEG (WEGE3): o que leilão de baterias pode indicar para a companhia?"
 description: "WEG (WEGE3) fornecerá soluções com capacidade total de aproximadamente 3,4 GWh aos projetos vencedores do primeiro leilão brasileiro de capacidade de"
 pubDate: "2026-12-08T20:06:02Z"
-heroImage: "../../assets/imagens/tecnologia2.jpg"
+heroImage: "/imagens/tecnologia2.jpg"
 ---
 
 ## Resumo do Mercado

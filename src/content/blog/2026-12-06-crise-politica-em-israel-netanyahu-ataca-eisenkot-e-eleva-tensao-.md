@@ -2,7 +2,7 @@
 title: "Crise Política em Israel: Netanyahu Ataca Eisenkot e Eleva Tensão; Entenda o Impacto nos Mercados"
 description: "Benjamin Netanyahu ameaça derrubar eventual governo de Gadi Eisenkot. Saiba como a instabilidade em Israel afeta o preço do petróleo e seus investimen"
 pubDate: "2026-12-06T23:59:26Z"
-heroImage: "../../assets/imagens/politica.jpg"
+heroImage: "/imagens/politica.jpg"
 ---
 
 A temperatura política em Israel subiu drasticamente com as recentes declarações do primeiro-ministro Benjamin Netanyahu. O líder israelense lançou duras críticas a Gadi Eisenkot, ex-chefe do Estado-Maior e figura central na oposição, acusando-o de planejar a formação de um governo que, segundo Netanyahu, seria "controlado por partidos árabes que apoiam o terrorismo".

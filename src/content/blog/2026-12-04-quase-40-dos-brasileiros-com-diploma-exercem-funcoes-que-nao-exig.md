@@ -2,7 +2,7 @@
 title: "Quase 40% dos brasileiros com diploma exercem funções que não exigem formação"
 description: "Segundo a Síntese de Indicadores Sociais (SIS) do IBGE parcela de trabalhadores com formação acadêmica em funções que não exigem diploma passou de 32,"
 pubDate: "2026-12-04T14:20:54Z"
-heroImage: "../../assets/imagens/financas.jpg"
+heroImage: "/imagens/financas.jpg"
 ---
 
 ## Resumo do Mercado

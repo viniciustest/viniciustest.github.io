@@ -2,7 +2,7 @@
 title: "Trump diz gostar de Lula e, sem provas, volta a colocar em dúvida eleição no Brasil"
 description: "Trump e Lula devem se encontrar em reunião do G20, marcada para dezembro The post Trump diz gostar de Lula e, sem provas, volta a colocar em dúvida el"
 pubDate: "2026-12-04T15:21:18Z"
-heroImage: "../../assets/imagens/politica2.jpg"
+heroImage: "/imagens/politica2.jpg"
 ---
 
 ## Resumo do Mercado
