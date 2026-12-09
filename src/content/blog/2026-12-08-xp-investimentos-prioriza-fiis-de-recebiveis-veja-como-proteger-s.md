@@ -2,7 +2,7 @@
 title: "XP Investimentos Prioriza FIIs de Recebíveis: Veja como Proteger sua Renda com Fundos Imobiliários"
 description: "A XP Investimentos reforça sua preferência por FIIs de recebíveis com baixo risco. Entenda o impacto dessa estratégia para seus dividendos e sua carte"
 pubDate: "2026-12-08T20:05:35Z"
-heroImage: "/imagens/financas2.jpg"
+heroImage: "../../assets/imagens/financas2.jpg"
 ---
 
 No cenário atual da economia brasileira, onde as taxas de juros permanecem em patamares elevados, a escolha estratégica de ativos é fundamental para quem busca rentabilidade e segurança. Recentemente, a **XP Investimentos** reafirmou sua preferência por uma classe específica: os **FIIs de recebíveis** (também conhecidos como 'fundos de papel').

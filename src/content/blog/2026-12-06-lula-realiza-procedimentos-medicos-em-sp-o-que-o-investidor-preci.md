@@ -2,7 +2,7 @@
 title: "Lula realiza procedimentos médicos em SP: O que o investidor precisa saber"
 description: "Presidente Lula passa por cirurgias simples e retoma agenda na segunda. Entenda o impacto da saúde presidencial na estabilidade econômica e nos mercad"
 pubDate: "2026-12-06T06:17:51Z"
-heroImage: "/imagens/politica2.jpg"
+heroImage: "../../assets/imagens/politica2.jpg"
 ---
 
 ## Procedimentos de rotina e retorno imediato
