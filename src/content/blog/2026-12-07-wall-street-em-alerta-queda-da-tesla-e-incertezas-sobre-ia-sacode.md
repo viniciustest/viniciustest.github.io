@@ -2,7 +2,7 @@
 title: "Wall Street em Alerta: Queda da Tesla e Incertezas sobre IA Sacodem o Mercado Global"
 description: "Wall Street fecha em queda com recuo de 11% da Tesla e dúvidas sobre o retorno da IA. Veja como isso afeta seus investimentos e o cenário econômico."
 pubDate: "2026-12-07T21:31:43Z"
-heroImage: "https://upload.wikimedia.org/wikipedia/pt/0/06/Wsjfrontpage15.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/2018_Jaguar_I-Pace_EV400_AWD_Front.jpg/960px-2018_Jaguar_I-Pace_EV400_AWD_Front.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 ---
 
 As bolsas de Nova York encerraram o pregão em território negativo nesta sessão, refletindo um movimento de cautela que atingiu em cheio o setor de tecnologia. O otimismo desenfreado com a Inteligência Artificial (IA), que impulsionou os mercados nos últimos meses, deu lugar a questionamentos sobre a sustentabilidade desse crescimento a curto prazo.

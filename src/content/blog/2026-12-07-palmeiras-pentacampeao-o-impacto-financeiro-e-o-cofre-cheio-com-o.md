@@ -2,7 +2,7 @@
 title: "Palmeiras Pentacampeão: O Impacto Financeiro e o 'Cofre Cheio' com o Título da Copa do Brasil"
 description: "Palmeiras vence o Grêmio e fatura o pentacampeonato da Copa do Brasil. Entenda o impacto financeiro da premiação milionária para o clube alviverde."
 pubDate: "2026-12-07T07:50:07Z"
-heroImage: "https://upload.wikimedia.org/wikipedia/commons/3/36/Santos_x_Palestra_It%C3%A1lia_1934.jpg?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+heroImage: "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Palmeiras_Logo.JPG/960px-Palmeiras_Logo.JPG?utm_source=pt.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
 ---
 
 O Palmeiras consolidou sua hegemonia no futebol nacional ao vencer o Grêmio por 2 a 1 no Estádio Mané Garrincha, em Brasília, garantindo o pentacampeonato da Copa do Brasil. Para além da glória esportiva e do troféu na galeria, o título representa um reforço estratégico e massivo no balanço financeiro do clube.
