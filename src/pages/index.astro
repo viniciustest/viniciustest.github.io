@@ -36,6 +36,16 @@ main{width:1120px;max-width:calc(100% - 2em);margin:auto;padding:1.5em 1em 3em}
 <body>
 <Header />
 <main>
+
+<div style="background: linear-gradient(135deg, #0f172a 0%, #065f46 100%); color: #fff; padding: 16px 20px; border-radius: 12px; margin: 18px auto; max-width: 900px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.15);">
+  <div style="flex: 1; min-width: 240px;">
+    <span style="background: #f59e0b; color: #000; font-weight: 800; font-size: 11px; padding: 3px 8px; border-radius: 6px; text-transform: uppercase;">Ofertas Relâmpago</span>
+    <h3 style="margin: 6px 0 4px; font-size: 17px; color: #fff;">🔥 Radar de Ofertas no Telegram</h3>
+    <p style="margin: 0; font-size: 13px; color: #d1fae5;">Cupons secretos e promoções reais da Shopee, Mercado Livre e Amazon em tempo real.</p>
+  </div>
+  <a href="https://t.me/radardeofertas4" target="_blank" rel="noopener noreferrer" style="background: #10b981; color: #fff; font-weight: 700; text-decoration: none; padding: 10px 18px; border-radius: 8px; font-size: 14px; white-space: nowrap;">📲 Entrar Grátis</a>
+</div>
+
 <div class="topbar"><span><span class="badge-live">MERCADO HOJE</span> Radar Financeiro</span><span></span></div>
 {destaque && (<a class="featured" href={`/blog/${destaque.id}/`}>{destaque.data.heroImage && <img src={destaque.data.heroImage} alt={destaque.data.title} />}<div class="featured-body"><span class="tag">Destaque</span><h1>{destaque.data.title}</h1><p>{destaque.data.description}</p><small><FormattedDate date={destaque.data.pubDate} /></small></div></a>)}
 <h2>Últimas Notícias</h2>
