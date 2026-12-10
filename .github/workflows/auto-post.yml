@@ -49,7 +49,7 @@ jobs:
           git add src/content/blog/ scripts/historico.json
           if ! git diff --cached --quiet; then
             git commit -m "feat: novos artigos originais via RSS + Gemini"
-            git push
+            git pull --rebase && git push
           else
             echo "Nenhum arquivo novo para commitar."
           fi
