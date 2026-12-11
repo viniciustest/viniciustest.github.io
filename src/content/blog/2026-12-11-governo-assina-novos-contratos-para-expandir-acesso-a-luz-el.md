@@ -1,0 +1,10 @@
+---
+title: "Governo assina novos contratos para expandir acesso a luz elétrica em 6 estados"
+description: "copel sem luz sem energia manutenção poste paraná Valdenir Daniel Cavalheiro/Prefeitura de Curitiba O Ministério de Minas e Energia (MME) assinou, nes"
+pubDate: "2026-12-11T17:53:41Z"
+heroImage: "https://s2-g1.glbimg.com/Qwv5GGmR8CotlsN5B01S8IWSsZ4=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/M/W/agnNJSTGOMd1yZaVHbOQ/g1-11-.png"
+---
+
+## Panorama
+
+copel sem luz sem energia manutenção poste paraná Valdenir Daniel Cavalheiro/Prefeitura de Curitiba O Ministério de Minas e Energia (MME) assinou, nesta sexta-feira (11), sete novos contratos do programa Luz para Todos, que preveem levar energia elétrica a 8,6 mil famílias de seis estados. O investimento total estimado é de R$ 315,8 milhões. O Programa Nacional de Universalização do Acesso e Uso da Energia Elétrica tem como objetivo ampliar o acesso à eletricidade em áreas rurais e em regiões remotas da Amazônia Legal que ainda não contam com o serviço público de distribuição de energia elétrica. O Acre concentra o maior número de ligações previstas, com 3.872. Na sequência, aparecem o Ceará, com 2.307, e Mato Grosso, com 1.600, distribuídas em dois contratos. Também estão previstas 401 ligações em Tocantins, 287 em Mato Grosso do Sul e 163 em Rondônia. Nesses três estados, os atendimentos serão realizados em regiões remotas. Agora no g1 O fornecimento de energia será feito por meio de três modalidades: o Sistema Individual de Geração de Energia Elétrica com Fonte Intermitente (SIGFI), o Microssistema Isolado de Geração e Distribuição de Energia Elétrica (MIGDI) e a extensão das redes rurais de distribuição convencional, que utilizam postes, cabos e transformadores. Além disso, a pasta assinou ainda termos de compromissos e aditivos de contratos visando a conclusão das obras em outros nove estados: Amapá, Amazonas, Bahia, Goiás, Maranhão, Pará, Piauí, Roraima e Minas Gerais. Somados, os novos contatos e os aditivos vão atender cerca de 80 mil famílias em 15 estados brasileiros.
