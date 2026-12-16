@@ -1,0 +1,10 @@
+---
+title: "Dados de chaves Pix são expostos em sistema do MP do Paraná; senhas e saldos não foram afetados"
+description: "Pix vai ter novas ferramentas de segurança. Reprodução / Jornal Nacional O Banco Central informou nesta quarta-feira (16) que dados pessoais vinculado"
+pubDate: "2026-12-16T15:13:22Z"
+heroImage: "https://s2-g1.glbimg.com/De1eMffiPDhGRuLfv8Y-GgHI8xY=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/q/B/GGhlZ8TsOFmpaEct5Beg/novas-regras-pix-02.png"
+---
+
+## Panorama
+
+Pix vai ter novas ferramentas de segurança. Reprodução / Jornal Nacional O Banco Central informou nesta quarta-feira (16) que dados pessoais vinculados a chaves Pix foram expostos no Paraná. O acesso ocorreu em um sistema do Ministério Público do estado, entre os dias 3 e 28 de agosto. Segundo o Banco Central, o vazamento envolveu dados cadastrais de 530 chaves Pix. 🗒️ Tem alguma sugestão de reportagem? Mande para o g1 As informações expostas incluem: Nome; CPF ou CNPJ; Chaves Pix (como telefone e endereço eletrônico); Tipo da chave; Situação cadastral Histórico de cada chave; Dados da conta vinculada (instituição, agência, número e tipo de conta e data de abertura). Segundo o comunicado, senhas, saldos de contas e informações protegidas por sigilo bancário não foram expostos. Também não foram encontrados registros de divulgação pública desses dados. "Destaca-se que a ocorrência foi identificada em 28 de agosto, em verificação de rotina da equipe técnica, e interrompida na mesma data. As contas comprometidas foram bloqueadas, o acesso ao sistema foi restrito à rede interna institucional e à rede privada virtual (VPN), as chaves de criptografia foram substituídas e os procedimentos de autenticação foram reforçados, bem como as evidências foram preservadas para a apuração técnica e criminal", diz o Ministério. Foram seis vazamentos de contas Pix em 2026 Com a exposição de dados no Paraná, chega a seis o número de incidentes envolvendo dados pessoais a partir de chaves Pix em 2026. Segundo o Banco Central, os casos registrados neste ano foram: Registros de vazamentos de chaves Pix arte/g1
