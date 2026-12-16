@@ -1,0 +1,10 @@
+---
+title: "Acionistas da JBS aprovam Wesley Batista Filho como administrador executivo com 99,83% dos votos"
+description: "Wesley Batista Filho, futuro CEO da JBS. Divulgação/JBS A assembleia extraordinária de acionistas da JBS aprovou, nesta terça-feira (15), a nomeação d"
+pubDate: "2026-12-16T02:06:14Z"
+heroImage: "https://s2-g1.glbimg.com/MPjw7LZ0PhLsGsdvcJ6g5YIiKvk=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/k/m/IfYJYdScizhkgmfVesaQ/shared-image.jpg"
+---
+
+## Panorama
+
+Wesley Batista Filho, futuro CEO da JBS. Divulgação/JBS A assembleia extraordinária de acionistas da JBS aprovou, nesta terça-feira (15), a nomeação de Wesley Batista Filho como administrador executivo da companhia. A indicação recebeu o apoio de 99,83% dos votos favoráveis. Também foram aprovados os nomes de Gilberto Tomazoni e Donald Elliott Baker como administradores não executivos, além de Wesley Mendonça Batista para a presidência do conselho de administração. 🗒️ Tem alguma sugestão de reportagem? Envie para o g1 A nomeação de Wesley Batista Filho recebeu 3,23 bilhões de votos favoráveis, contra 5,38 milhões de votos contrários. Outros 199,4 milhões de votos foram registrados como abstenções. Gilberto Tomazoni foi aprovado como administrador não executivo, com 97,39% de votos favoráveis e 2,61% contrários. Já Donald Elliott Baker recebeu 99,8% de apoio, enquanto 0,2% dos votos foram contrários à sua nomeação. Agora no g1 Para a presidência do conselho de administração, Wesley Mendonça Batista recebeu 96,88% dos votos favoráveis e 3,12% contrários. Os acionistas também aprovaram uma alteração no estatuto social da companhia — documento que estabelece as regras de funcionamento e organização da empresa. A proposta recebeu 98,09% de votos favoráveis e 1,91% contrários. Ao todo, foram contabilizados 3,43 bilhões de votos em cada uma das deliberações, o equivalente a 92,20% do capital social emitido e em circulação da companhia. As abstenções são consideradas votos não emitidos, conforme o estatuto da JBS. Quem é Wesley Batista Filho, que será o novo CEO global da JBS
