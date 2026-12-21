@@ -1,0 +1,10 @@
+---
+title: "Economistas do mercado financeiro reduzem projeção do PIB de 2026 de 1,70% para 1,69%"
+description: "Os economistas do mercado financeiro reduziram de 1,70% para 1,69% a previsão de crescimento da economia brasileira em 2026. A estimativa consta do Bo"
+pubDate: "2026-12-21T14:42:53Z"
+heroImage: "/capas/post-02.jpg"
+---
+
+## Panorama
+
+Os economistas do mercado financeiro reduziram de 1,70% para 1,69% a previsão de crescimento da economia brasileira em 2026. A estimativa consta do Boletim Focus, divulgado nesta segunda-feira (21) pelo Banco Central (BC), com base em uma pesquisa realizada na semana passada com mais de 100 instituições financeiras. ➡️ O Produto Interno Bruto (PIB) é a soma de todos os bens e serviços produzidos no país e serve para medir o desempenho da economia. 🔎Se o PIB cresce, significa que a economia vai bem e produz mais. Se o PIB cai, quer dizer que a economia está encolhendo. Entretanto, nem sempre crescimento do PIB equivale a bem-estar social. ➡️ Para 2027, o PIB recuou de 0,70% para 0,60%%; ➡️ Para 2028, a expectativa subiu de 1,59% para 1,60%; ➡️ Para 2029, a previsão recuou de 2% para 1,97%; Agora no g1 Inflação ➡️ Para 2026, a estimativa de inflação foi mantida em 5,20%; ➡️ Para 2027, a expectativa subiu de 5,32% para 5,38%; ➡️ Para 2028, a previsão foi elevada de 4,02% para 4,07%; ➡️ Para 2029, a estimativa permaneceu em 4%. Desde o início de 2025, com a adoção do sistema de meta contínua, o objetivo é manter a inflação em 3%, sendo considerada dentro da meta se variar entre 1,50% e 4,50%. 🔎 Por que isso importa? Quanto maior a inflação, menor é o poder de compra da população — especialmente entre quem recebe salários mais baixos. Isso ocorre porque os preços sobem, enquanto os salários não acompanham esse aumento. Taxa de juros Após a decisão do BC de manter o juro estável em 13,75% na última reunião do Copom, os analistas do mercado financeiro passaram a projetar estabilidade na taxa neste ano e corte em 2027. ➡️Para o fechamento de 2027, a projeção do mercado recuou de 13% ao ano para 12,75% ao ano. ➡️Para o fim de 2028, a estimativa dos analistas continuou em 11% ao 
