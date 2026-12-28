@@ -1,0 +1,10 @@
+---
+title: "'Imposto do pecado': veja quando começa a cobrança e quais produtos serão taxados"
+description: "'Imposto do Pecado' passa a valer em fevereiro O governo federal sancionou, no dia 16 de dezembro, a Lei nº 15.588/2026, que define as regras de cobra"
+pubDate: "2026-12-28T15:59:26Z"
+heroImage: "/capas/post-03.jpg"
+---
+
+## Panorama
+
+'Imposto do Pecado' passa a valer em fevereiro O governo federal sancionou, no dia 16 de dezembro, a Lei nº 15.588/2026, que define as regras de cobrança do Imposto Seletivo, conhecido como "imposto do pecado". Criado pela reforma tributária, o imposto busca encarecer produtos e serviços considerados prejudiciais à saúde ou ao meio ambiente, como cigarros, bebidas alcoólicas e refrigerantes, para desestimular seu consumo. 📱 Favorite o g1 no Google e acompanhe as principais notícias do dia Inicialmente prevista para 2 de fevereiro de 2027, a cobrança foi adiada para 1º de março. O ministro Dias Toffoli, do Supremo Tribunal Federal (STF), homologou no dia 21 o acordo para adiar o início da reforma tributária. A medida atende a um pedido de entidades empresariais, que solicitaram mais tempo para se adaptar às novas regras. A decisão tem efeito imediato, mas ainda será analisada pelo plenário do Supremo. Como vai funcionar o Imposto Seletivo? A forma de cobrança varia de acordo com o produto ou a atividade. No caso das bebidas alcoólicas, as alíquotas variam conforme o tipo e as características da bebida, incluindo o teor alcoólico. Já para os veículos, o percentual poderá aumentar ou diminuir conforme critérios de sustentabilidade, eficiência energética, potência e segurança. O imposto será cobrado uma única vez sobre cada bem ou serviço, sem acumular a tributação nas diferentes etapas de produção e comercialização. Mesmo que o Imposto Seletivo tenha sido estruturado para manter uma cobrança semelhante à do IPI, o total de impostos que incidem sobre um produto poderá aumentar ou diminuir em razão das demais mudanças previstas na reforma tributária. Isso porque, a partir de 2027, outros tributos também passarão por mudanças. Para calcular o impacto da reforma, será necessár
