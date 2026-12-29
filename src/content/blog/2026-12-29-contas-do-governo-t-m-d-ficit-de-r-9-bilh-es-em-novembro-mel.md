@@ -1,0 +1,10 @@
+---
+title: "Contas do governo têm déficit de R$ 9 bilhões em novembro, melhor saldo para o mês em dois anos"
+description: "As contas do governo registraram um déficit primário de R$ 9,06 bilhões em novembro, informou Tesouro Nacional nesta terça-feira (29). 🔎 O déficit pri"
+pubDate: "2026-12-29T17:48:41Z"
+heroImage: "/capas/post-01.jpg"
+---
+
+## Panorama
+
+As contas do governo registraram um déficit primário de R$ 9,06 bilhões em novembro, informou Tesouro Nacional nesta terça-feira (29). 🔎 O déficit primário ocorre quando as receitas com tributos e impostos ficam abaixo das despesas do governo. Se as receitas ficam acima as despesas, o resultado é um superávit primário. Esses valores não englobam os juros da dívida pública. ➡️Houve uma melhora na comparação com o mesmo mês do ano passado, quando foi contabilizado um resultado negativo de R$ 21,11 bilhões (valor corrigido pela inflação). ➡️Esse também foi o melhor resultado para meses de novembro desde 2024, quando foi registrado um déficit primário de R$ 4,93 bilhões (com a correção). Receitas X despesas ➡️De acordo com números do Tesouro Nacional, a melhora no resultado positivo está relacionada principalmente com o aumento das receitas. Também foi registrada uma alta nos gastos, mas em menor proporção. Segundo o governo, as receitas líquidas, ou seja, após as transferências, registraram alta real de 10,5% em setembro deste ano, para R$ 193,32 bilhões. O crescimento da arrecadação, por sua vez, está relacionado com o crescimento da economia brasileira, com os aumentos de impostos anunciados nos últimos anos pelo governo do presidente Luiz Inácio Lula da Silva (PT) e com receitas decorrentes da alta do petróleo. ➡️Já as despesas tiveram uma alta real (considerando a inflação) de 3,2% em novembro, para R$ 201 bilhões. As principais variações foram: benefícios previdenciários (+R$ 2,2 bilhões), explicado pelo aumento do quantitativo de beneficiários e pela política de valorização real do salário-mínimo, créditos extraordinários (+R$ 2,2 bilhões), destacando-se as despesas com ações de atenuação dos efeitos da Guerra no Oriente Médio. abono e seguro desemprego (R$ 1,3 bilhã
