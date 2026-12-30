@@ -1,0 +1,10 @@
+---
+title: "Brasil fecha 12,7 mil empregos formais em novembro, pior resultado para o mês desde 2020"
+description: "A economia brasileira fechou 12,75 mil empregos formais em novembro deste ano, informou nesta quarta-feira (30) o Ministério do Trabalho e Emprego (MT"
+pubDate: "2026-12-30T13:55:03Z"
+heroImage: "/capas/post-01.jpg"
+---
+
+## Panorama
+
+A economia brasileira fechou 12,75 mil empregos formais em novembro deste ano, informou nesta quarta-feira (30) o Ministério do Trabalho e Emprego (MTE). Ao todo, segundo o governo federal, foram registradas em novembro: ➡️ 1,909 milhões de contratações; ➡️ 1,922 milhões de demissões. 📈 O resultado representa o primeiro fechamento de vagas formais desde dezembro do ano passado, e, também, o primeiro resultado negativo para um mês de novembro desde o início da série histórica, em 2020. 👉🏽 Com isso, esse também foi o pior resultado para meses de novembro desde o início da série histórica do Ministério do Trabalho. Veja os números registrados nos anos anteriores: 2020: 376,4 mil vagas abertas; 2021: 314,2 mil empregos criados; 2022: 128 mil vagas abertas; 2023: 121,5 mil vagas abertas; 2024: 106 mil empregos criados; 2025: 79,6 mil vagas abertas. A comparação dos números com anos anteriores a 2020, segundo analistas, não é mais adequada porque o governo mudou a metodologia. Parcial do ano De acordo com o Ministério do Trabalho, 1,25 milhão de empregos formais foram criados no país de janeiro a novembro deste ano. O número representa uma queda de 34,3% na comparação com o mesmo período de 2025, quando foram abertas 1,9 milhão de vagas com carteira assinada. Esse também foi o pior resultado na geração de empregos para o período de janeiro a novembro desde 2020, quando foram fechadas 33,2 mil vagas formais em meio à pandemia. Ao fim de novembro de 2026, ainda conforme os dados oficiais, o Brasil contava com um estoque de 48,36 milhões de empregos com carteira assinada. O resultado representa queda na comparação com outubro deste ano (48,37 milhões), mas apresenta alta na comparação com novembro de 2025 (47,74 milhões). Empregos por setor Os números do Cadastro Geral de Empreg
