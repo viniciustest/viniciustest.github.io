@@ -1,0 +1,10 @@
+---
+title: "Mega da Virada 2026: onde assistir ao sorteio ao vivo?"
+description: "Mega da Virada vai pagar R$ 1 bilhão Reprodução/ RBS TV O sorteio da Mega da Virada 2026 será realizado na sexta-feira, 1º de janeiro de 2027, às 11h "
+pubDate: "2027-01-01T21:13:32Z"
+heroImage: "https://s2-g1.glbimg.com/pccffBdq28pUfxjYVemGfVc1bdY=/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2026/6/O/YxuA2oRpSFNMqJs8jbvQ/mega-g1-2912.mxf-frame-5649.png"
+---
+
+## Panorama
+
+Mega da Virada vai pagar R$ 1 bilhão Reprodução/ RBS TV O sorteio da Mega da Virada 2026 será realizado na sexta-feira, 1º de janeiro de 2027, às 11h (horário de Brasília). O g1 transmite o sorteio ao vivo, no site e no canal do YouTube: Acompanhe o sorteio da Mega da Virada 2026 no site do g1 Acompanhe o sorteio da Mega da Virada 2026 no YouTube do g1 Em sua 18ª edição, o concurso especial de número 3100 tem prêmio estimado pela Caixa Econômica Federal em mais de R$ 1 bilhão. Ainda dá tempo de jogar? As apostas regulares foram encerradas às 22h de quinta-feira (31). Segundo a Caixa, a venda de cotas de bolões digitais terminaria às 9h desta sexta-feira (1º). No entanto, uma contagem regressiva exibida no aplicativo da instituição indica que o prazo vai até as 10h. O g1 procurou a Caixa para esclarecer a divergência e aguarda retorno. Como funciona a Mega da Virada? As regras da Mega da Virada são as mesmas dos concursos regulares da Mega-Sena. Para conquistar o prêmio principal, é necessário acertar os seis números sorteados, entre os 60 disponíveis. Também há premiações para quem acertar cinco (quina) ou quatro números (quadra). A principal diferença é que o prêmio da Mega da Virada não acumula. Caso ninguém acerte as seis dezenas, o valor destinado à faixa principal é distribuído entre os acertadores da quina. Se também não houver ganhadores nessa faixa, o prêmio passa para os acertadores da quadra. Os apostadores também podem optar pela Surpresinha, modalidade em que o sistema escolhe os números aleatoriamente. Mega da Virada começa a receber apostas com prêmio estimado em R$ 1 bilhão
