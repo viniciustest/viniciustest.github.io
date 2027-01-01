@@ -1,0 +1,10 @@
+---
+title: "China anuncia que tomará medidas contra EUA após proibição de carros chineses até 2042"
+description: "A China afirmou nesta sexta-feira (1º) que vai retaliar os Estados Unidos após o presidente Donald Trump sancionar uma lei que proíbe a venda de carro"
+pubDate: "2027-01-01T12:24:09Z"
+heroImage: "/capas/post-03.jpg"
+---
+
+## Panorama
+
+A China afirmou nesta sexta-feira (1º) que vai retaliar os Estados Unidos após o presidente Donald Trump sancionar uma lei que proíbe a venda de carros chineses no mercado americano pelo menos até 2042. 🗒️Tem alguma sugestão de reportagem? Envie para o g1 Um porta-voz do Ministério do Comércio chinês declarou que Pequim se opõe firmemente à legislação e prometeu adotar medidas em resposta à decisão de Washington. A China "se opõe firmemente" à lei e "adotará resolutamente contramedidas para salvaguardar a soberania nacional, a segurança e os interesses de desenvolvimento", afirmou o porta-voz, segundo a agência Reuters. O representante acrescentou que as medidas de retaliação serão anunciadas "no momento oportuno", sem detalhar quais ações o governo chinês pretende adotar. Agora no g1 A reação ocorre dois dias depois de Trump sancionar a legislação, na quarta-feira (30), após parlamentares americanos manifestarem preocupações com a segurança nacional e a preservação de empregos nos Estados Unidos. A nova lei permite que o Departamento de Comércio americano prorrogue a proibição por tempo indeterminado. Na prática, a medida poderá manter os veículos chineses fora do mercado dos Estados Unidos por pelo menos uma geração. A legislação também estende até 2032 as restrições à venda de caminhões pesados e ônibus chineses. Por que os EUA proibiram os carros chineses? Parlamentares americanos argumentam que a entrada de montadoras chinesas poderia provocar o fechamento de fábricas nos Estados Unidos e representar riscos à segurança nacional, já que os veículos coletam dados dos motoristas. "A era de sacrificar a indústria americana em troca de produtos chineses baratos acabou oficialmente", afirmou o senador republicano Bernie Moreno, um dos autores do projeto de lei, após a sa
